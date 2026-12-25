@@ -1,0 +1,62 @@
+name: Windows program
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  MAME_TAG: mame0289
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: git make zip mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-lld mingw-w64-ucrt-x86_64-llvm
+      - uses: actions/checkout@v4
+      - name: Get MAME and add the drivers
+        run: |
+          git clone --quiet --depth 1 --branch "$MAME_TAG" https://github.com/mamedev/mame.git mame-source
+          python tools/add_to_mame.py mame-source
+      - name: Build
+        working-directory: mame-source
+        env:
+          OVERRIDE_AR: llvm-ar
+          ARCHOPTS: -fuse-ld=lld
+        run: make SUBTARGET=prototypes SOURCES=src/mame/atari/packrat_t11.cpp,src/mame/atari/garfield.cpp TOOLS=0 -j4
+      - name: Check
+        working-directory: mame-source
+        run: |
+          ./prototypes.exe -validate peterpakt
+          ./prototypes.exe -validate garfield
+          ./prototypes.exe -listfull
+      - name: Pack
+        run: |
+          mkdir -p out/prototypes/roms out/prototypes/licenses
+          cp mame-source/prototypes.exe out/prototypes/
+          cp -r mame-source/plugins out/prototypes/
+          cp README.md NOTICE LICENSE tools/make_garfield_set.py out/prototypes/
+          cp mame-source/COPYING mame-source/docs/legal/* out/prototypes/licenses/
+          printf 'Put the zip files of the games here. They are not included.\r\n' > "out/prototypes/roms/put the games here.txt"
+          printf 'Built from %s of https://github.com/mamedev/mame and commit %s of https://github.com/%s\r\n' "$MAME_TAG" "$GITHUB_SHA" "$GITHUB_REPOSITORY" > out/prototypes/SOURCE.txt
+          cd out && zip -qr ../prototypes-windows.zip prototypes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prototypes-windows
+          path: out/
+          if-no-files-found: error
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME prototypes-windows.zip --title "Prototype arcade drivers $env:GITHUB_REF_NAME" --notes-file docs/release-notes.md

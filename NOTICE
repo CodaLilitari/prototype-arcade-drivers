@@ -1,0 +1,12 @@
+Prototype arcade drivers
+Copyright 2026 Andrei Kiralv
+
+Developed by Andrei Kiralv with an AI collaborator, credited by name:
+
+  Red (Claude, by Anthropic): the analysis of the Peter Pack Rat board and its driver,
+  the changes for Garfield's Quest and Chimera Beast, the tools and the documentation
+
+The driver for Garfield's Quest is based on work by Aesthetic-Engine and Aaron Giles.
+The games were made by Atari and Jaleco. This project is not affiliated with them or
+their successors, nor with MAMEdev, and it contains no game data. MAME is a registered
+trademark of Gregory Ember.

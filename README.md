@@ -1,0 +1,64 @@
+# Prototype arcade drivers
+
+Emulation for arcade prototypes that MAME doesn't run, or not without a missing chip. The games come from the files that preservationists have released, mostly by Dutchman2000 from Atari's own backups. **Bring your own files.** Nothing of the games is in here.
+
+<p align="center">
+  <img src="docs/screenshots/packrat-junkyard.png" width="288" alt="Peter Pack Rat in the junkyard, version of June 1984">
+  <img src="docs/screenshots/packrat-tree.png" width="288" alt="Peter Pack Rat in the tree with two owls">
+</p>
+
+| Game | State |
+|---|---|
+| **Peter Pack Rat**, May 11 and June 1, 1984 (Atari) | Playable, with sound. The first version of the game, for a board that was never released |
+| **Garfield's Quest**, August 2, 1984 (Atari) | Runs and can be walked through. The font and the sound program are lost, and the artwork was never finished |
+| **Chimera Beast**, set 1, 1993 (Jaleco) | Runs without the dump of its protection chip. A small patch for MAME |
+
+They are drivers for [MAME](https://www.mamedev.org/), but not part of it, and MAMEdev has nothing to do with them. Please don't report problems with them there.
+
+## Play on Windows
+
+1. Get `prototypes-windows.zip` from the [releases](../../releases) and unpack it.
+2. Put the game files into its `roms` folder, without unpacking them:
+   - Peter Pack Rat: `peterpakt.zip` (June) or `peterpakta.zip` (May) from [Dutchman2000's thread](https://forums.arcade-museum.com/threads/more-atari-games-peter-packrat-prototype-roms.559970/page-3).
+   - Garfield's Quest: `garfield_arcade_roms.zip` from the [Internet Archive](https://archive.org/details/AtariGarfieldArcade). It has to be converted once, see below.
+3. Start `prototypes.exe` and pick the game.
+
+The usual keys of MAME: 5 inserts a coin, the arrows move, left Ctrl jumps and left Alt throws. Peter Pack Rat needs two coins, whatever its screen says. Tab opens the menu for changing the keys.
+
+## Garfield's Quest
+
+The program in the release stops before it loads any graphics, and it crashes when the player moves. This makes a set that runs, and says in the file what it changes:
+
+```sh
+python tools/make_garfield_set.py garfield_arcade_roms.zip roms/garfield.zip
+```
+
+## Build it yourself
+
+You need what [MAME needs](https://docs.mamedev.org/initialsetup/compilingmame.html).
+
+```sh
+git clone --depth 1 --branch mame0289 https://github.com/mamedev/mame.git
+python tools/add_to_mame.py mame
+cd mame
+make SUBTARGET=prototypes SOURCES=src/mame/atari/packrat_t11.cpp,src/mame/atari/garfield.cpp TOOLS=0 -j4
+```
+
+For Chimera Beast, use `git apply ../patches/chimerab-without-mcu.patch` and add `src/mame/jaleco/megasys1.cpp` to the sources.
+
+## How sure is this?
+
+There are no schematics for the two Atari boards. What was read from the programs, what was compared and what is a guess is in [docs/packrat-t11.md](docs/packrat-t11.md) and at the top of each driver.
+
+- **Peter Pack Rat:** the picture was compared with a screenshot by Dutchman2000 from his own emulation. 150 of 150 random points have the same color. The clocks and the speed of the music are guesses.
+- **Garfield's Quest:** the shapes are right, the colors are uncertain.
+
+If you know one of these boards, please open an issue.
+
+## Credits
+
+- Dutchman2000 found, rebuilt and released both Atari games
+- Aesthetic-Engine wrote the driver for Garfield's Quest that this one is based on, and Aaron Giles the one for Atari System 2 behind it
+- Andrei Kiralv, with Red (Claude, by Anthropic), who worked out the Peter Pack Rat board and wrote its driver, the changes for the other games and the tools
+
+The code is under the [BSD 3-Clause license](LICENSE), like most of MAME, so it can go there. MAME as a whole is under the GPL, version 2 or later, and so is the program in the releases. The games belong to their owners.

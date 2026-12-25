@@ -1,0 +1,26 @@
+diff --git a/src/mame/jaleco/megasys1.cpp b/src/mame/jaleco/megasys1.cpp
+index d279da2c..7397a286 100644
+--- a/src/mame/jaleco/megasys1.cpp
++++ b/src/mame/jaleco/megasys1.cpp
+@@ -5360,7 +5360,7 @@ GAME( 1991, 64street,   0,        system_C_iomcu,           64street, megasys1_b
+ GAME( 1991, 64streetj,  64street, system_C_iomcu,           64street, megasys1_bc_iomcu_state,     empty_init,        ROT0,   "Jaleco", "64th. Street: A Detective Story (Japan, set 1)", MACHINE_SUPPORTS_SAVE )
+ GAME( 1991, 64streetja, 64street, system_C_iomcu,           64street, megasys1_bc_iomcu_state,     empty_init,        ROT0,   "Jaleco", "64th. Street: A Detective Story (Japan, set 2)", MACHINE_SUPPORTS_SAVE )
+ GAME( 1992, bigstrik,   0,        system_C_iomcu,           bigstrik, megasys1_bc_iomcu_state,     empty_init,        ROT0,   "Jaleco", "Big Striker", MACHINE_SUPPORTS_SAVE )
+-GAME( 1993, chimerab,   0,        system_C_iomcu,           chimerab, megasys1_bc_iomcu_state,     empty_init,        ROT0,   "Jaleco", "Chimera Beast (Japan, prototype, set 1)", MACHINE_SUPPORTS_SAVE )
++GAME( 1993, chimerab,   0,        system_C_iosim,           chimerab, megasys1_bc_iosim_state,     init_chimeraba,    ROT0,   "Jaleco", "Chimera Beast (Japan, prototype, set 1)", MACHINE_SUPPORTS_SAVE )
+ GAME( 1993, chimeraba,  chimerab, system_C_iosim,           chimerab, megasys1_bc_iosim_state,     init_chimeraba,    ROT0,   "Jaleco", "Chimera Beast (Japan, prototype, set 2)", MACHINE_SUPPORTS_SAVE )
+ GAME( 1993, cybattlr,   0,        system_C_iomcu,           cybattlr, megasys1_bc_iomcu_state,     empty_init,        ROT90,  "Jaleco", "Cybattler", MACHINE_SUPPORTS_SAVE )
+ 
+diff --git a/src/mame/jaleco/megasys1.h b/src/mame/jaleco/megasys1.h
+index aa2293e7..0dc04153 100644
+--- a/src/mame/jaleco/megasys1.h
++++ b/src/mame/jaleco/megasys1.h
+@@ -287,7 +287,7 @@ protected:
+ 	u16 m_ip_latched = 0;
+ 
+ 	static constexpr u8 hayaosi1_seq[7] =    { 0x51,0x52,0x53,0x54,0x55,  0xfc,0x06 };
+-	static constexpr u8 chimeraba_seq[7]   = { 0x56,0x52,0x53,0x55,0x54,  0xfa,0x06 };
++	static constexpr u8 chimeraba_seq[7]   = { 0x56,0x52,0x53,0x55,0x54,  0xf2,0x06 };
+ 
+ 	void megasys1B_iosim_map(address_map &map) ATTR_COLD;
+ 	void megasys1C_iosim_map(address_map &map) ATTR_COLD;

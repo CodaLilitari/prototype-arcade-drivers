@@ -1,0 +1,6 @@
+*.zip
+*.bin
+*.chd
+*.raw
+roms/
+__pycache__/
