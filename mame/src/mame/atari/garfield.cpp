@@ -70,12 +70,14 @@
     Based on Aesthetic-Engine's driver (branch garfield-research, 71fed27).
     Changes by Red (Claude Opus 5.6): colors of the playfield at 40 and of
     the text at 80, raw disk image.
+    Follow-up by Coda (Codex): corrected converter arithmetic and ROM
+    checksums, inferred LEASH mapping for the route stamps.
 
     TODO:
-    - The program's disk load tables (pointer table at 0xFCB8) point two
-      bytes before each list, so no disk read is ever issued and the
-      graphics DRAM stays empty.  With the pointers corrected, the reads
-      complete and fill the DRAM as expected.
+    - Each pointer at 0xFCB8 selects an initial end marker. The converter
+      skips these markers to enable graphics reads. The original intent
+      is unknown. The converter also substitutes 64 PARK0 stamps for
+      the title figures at the start of WAVE0.
     - The available disk image stores its data as LDA records rather than
       raw sectors, so it cannot be used as is.
     - The program uses two EIS DIV instructions (0xA830, 0xA83E), which the
@@ -91,15 +93,15 @@
     - Sound program is unavailable. Hardware notes disagree on the sound chips:
       a 2020 account says Quad POKEY; the archive's SPEC.TXT says Yamaha.
     - Alphanumerics character ROM is not available.
-    - Playfield entry bits 11-15 (palette, priority category) use an
-      unverified System 2 decode.  Bit 10 selects a tile bank on System 2
-      but is ignored here; its meaning on Garfield is unknown.  The
-      examined metatile data (0xE4EE) has these upper bits clear.
+    - The route descriptors at 0xFC38-0xFCB7 set bit 10. Only LEASH
+      stamps 0x40-0x57 match the eight directions and use pen 14, the
+      only pen that differs between the two park palettes. Map those
+      words separately. The physical bank select is unverified.
+      Other playfield palette and priority bits still assume System 2.
     - Video timing and the alphanumerics layout are copied from System 2.
-    - The inverted alphanumerics color index is inferred: the only text
-      palette attract loads (list 3, raw indices 40-43) then lands on text
-      color 0.  Text colors 2, 4 and 6 are not loaded by the attract
-      scripts; gameplay (list 6) and the debug palette test can load them.
+      The 0x40-0x43 entries of list 3 now fall in the playfield palette.
+      The text base at 0x80 and index inversion are inferred. The missing
+      character ROM prevents a visual check.
     - Scroll register format is copied from System 2.  The program scrolls
       in the first gameplay scene (camera code at 0xAA14 feeding the VBLANK
       copy at 0x9672), and with the System 2 format the scene stays coherent
@@ -442,8 +444,12 @@ TILE_GET_INFO_MEMBER(garfield_state::get_playfield_tile_info)
 {
 	uint16_t const data = m_playfield[tile_index];
 	int const code = data & 0x3ff;
-	int const color = (data >> 11) & 3;
-	tileinfo.set(2, code, color, 0);
+	// The same unflagged codes are scenery. Only the 24 words emitted
+	// by the route descriptors select the inferred static graphics.
+	if (data >= 0x0640 && data <= 0x0657)
+		tileinfo.set(3, data & 0x7f, 1, 0);
+	else
+		tileinfo.set(2, code, (data >> 11) & 3, 0);
 	tileinfo.category = (~data >> 14) & 3;
 }
 
@@ -577,6 +583,13 @@ static const gfx_layout stamplayout =
 };
 
 
+static const gfx_layout routelayout = [] {
+	gfx_layout layout = stamplayout;
+	layout.total = 128;
+	return layout;
+}();
+
+
 static const gfx_layout anlayout =
 {
 	8,8,
@@ -593,6 +606,7 @@ static GFXDECODE_START( gfx_garfield )
 	GFXDECODE_ENTRY( "chars",  0, anlayout,   128, 8 )
 	GFXDECODE_RAM( "gfxram", 0, stamplayout, 0, 4 )    // motion objects
 	GFXDECODE_RAM( "gfxram", 0, stamplayout, 64, 4 )  // playfield
+	GFXDECODE_ENTRY( "leash", 0, routelayout, 64, 4 )   // route markings
 GFXDECODE_END
 
 
@@ -733,13 +747,16 @@ ROM_START( garfield )
 	ROM_REGION( 0x10000, "maincpu", 0 )
 	ROM_LOAD16_BYTE( "garfield_n1.bin", 0x8000, 0x2000, BAD_DUMP CRC(7aa6a575) SHA1(167e0e19ebb968ed1d4f3b6ec21f7c72ffaf8355) )
 	ROM_LOAD16_BYTE( "garfield_l1.bin", 0x8001, 0x2000, BAD_DUMP CRC(8f74422f) SHA1(5bcd00f3b0e9dd6512cda94a03298c60c2f82d3d) )
-	ROM_LOAD16_BYTE( "garfield_j1.bin", 0xc000, 0x2000, BAD_DUMP CRC(b56d54c6) SHA1(c46b0235da5f9e5357734d303ab1bd3014c84d6b) )
-	ROM_LOAD16_BYTE( "garfield_h1.bin", 0xc001, 0x2000, BAD_DUMP CRC(83125349) SHA1(bfde08ac2823c96bae29838d94fddbc1e79cda43) )
+	ROM_LOAD16_BYTE( "garfield_j1.bin", 0xc000, 0x2000, BAD_DUMP CRC(6b29bb07) SHA1(aa5db3d18893f44a4e02e5e49a4b318e340f3b54) )
+	ROM_LOAD16_BYTE( "garfield_h1.bin", 0xc001, 0x2000, BAD_DUMP CRC(5cabfb9b) SHA1(64c5ad199ffc0735d12a5ec1ce01b88702f4c331) )
 
 	// SPEC.TXT lists 1024 8x8, 2bpp alpha stamps (16K); ROM packaging is unknown.
 	// Invert alpha pixels to model the same inferred color addressing.
 	ROM_REGION( 0x4000, "chars", ROMREGION_ERASE00 | ROMREGION_INVERT )
 	ROM_LOAD( "garfield_alpha.bin", 0x0000, 0x4000, NO_DUMP )
+
+	ROM_REGION( 0x4000, "leash", ROMREGION_INVERT )
+	ROM_LOAD( "leash.bin", 0, 0x4000, CRC(f517c9a9) SHA1(a970a7064061b2e2c84c382d63f21c8b6e14c1d0) )
 
 	ROM_REGION( 0xa0000, "diskraw", 0 )
 	ROM_LOAD( "disk.raw", 0, 0xa0000, BAD_DUMP CRC(c7c23444) SHA1(c83fbb3bd2ab6987beb0c7904f64e3efcc8a36a7) )
