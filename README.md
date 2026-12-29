@@ -57,7 +57,7 @@ The game was made for the board of Gauntlet and uses its sound and its lettering
 - `136037-104.6p` (lettering)
 - `136037-119.16s` and `136037-120.16r` (sound)
 
-I haven't been able to test the sound yet.
+The lettering file is only half as long in older versions of the set. MAME mentions it, but it works.
 
 Atari never finished the game. The errors at the start are part of it, and it restarts at the end of a game if the coin option is set to "Free Play". You don't need that option. The game starts without coins.
 

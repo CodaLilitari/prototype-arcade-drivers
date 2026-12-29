@@ -4,7 +4,7 @@ A program for Windows with the drivers for **Space Lords** (1985), **Peter Pack 
 
 - Get `spacelords (Prototype).zip` from [Dutchman2000's thread](https://forums.arcade-museum.com/threads/atari-games-space-lord-game-from-1985.558799/), rename it to `spacelords.zip` and put it into the `roms` folder.
 - Left Alt starts the game and is the shield. The left and right arrows move the deflector. Left Ctrl uses the power of the round.
-- It borrows its sound and lettering from Gauntlet. Without them, it is silent and shows a plain font. The [README](../../#space-lords) says how to add them. The sound is untested.
+- It borrows its sound and lettering from Gauntlet. Without them, it is silent and shows a plain font. The [README](../../#space-lords) says how to add them from MAME's `gauntlet.zip`.
 
 Nothing changed for the other two games:
 
