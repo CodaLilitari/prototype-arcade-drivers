@@ -6,11 +6,15 @@ Emulation for arcade prototypes that MAME doesn't run, or not without a missing 
   <img src="docs/screenshots/packrat-junkyard.png" width="288" alt="Peter Pack Rat in the junkyard, version of June 1984">
   <img src="docs/screenshots/packrat-tree.png" width="288" alt="Peter Pack Rat in the tree with two owls">
 </p>
+<p align="center">
+  <img src="docs/screenshots/garfield-title.png" width="288" alt="Title screen of Garfield's Quest with Jon, Garfield and Odie">
+  <img src="docs/screenshots/garfield-park.png" width="288" alt="Garfield, Jon and Odie on a leash in the park">
+</p>
 
 | Game | State |
 |---|---|
 | **Peter Pack Rat**, May 11 and June 1, 1984 (Atari) | Playable, with sound. The first version of the game, for a board that was never released |
-| **Garfield's Quest**, August 2, 1984 (Atari) | Garfield can walk and jump in the park. The available files lack the text font and sound program |
+| **Garfield's Quest**, August 2, 1984 (Atari) | Garfield walks Odie on a leash through the park and can jump. The sound program and the font for the text aren't in the available files |
 | **Chimera Beast**, set 1, 1993 (Jaleco) | Runs without the dump of its protection chip. A small patch for MAME |
 
 They are drivers for [MAME](https://www.mamedev.org/), but not part of it, and MAMEdev has nothing to do with them. Please don't report problems with them there.
@@ -30,7 +34,7 @@ Tab opens the input menu.
 
 ## Garfield's Quest
 
-**Upgrading from v0.1.0?** Convert the original archive again. Set aside any old `roms/garfield.zip` first. The converter refuses to overwrite files.
+**Upgrading from an older version?** Convert the original archive again. Set aside any old `roms/garfield.zip` first. The converter refuses to overwrite files.
 
 Run this from the unpacked Windows release with the original ZIP in the same directory. In a source checkout, the script lives under `tools/`.
 
@@ -40,7 +44,7 @@ python make_garfield_set.py garfield_arcade_roms.zip roms/garfield.zip
 
 The [May 28 four-chip set](https://forums.arcade-museum.com/threads/ataris-garfield-arcade-game-roms.557678/page-7#post-5108771) has the same program as May 25 once interleaved. Its disk image is identical to the May 25 one. Keep those archives separate. The converter needs the original WAVE and PARK graphics, which the May set does not supply together.
 
-The converter enables graphics reads, supplies a blank picture for object type 50 and replaces two unsupported divisions with a quotient routine. It builds a raw disk and substitutes 64 PARK0 stamps for scrambled title figures. The driver uses LEASH graphics for eight directional markings. Their placement is inferred from the program and artwork.
+The converter enables graphics reads, fills in the missing address for the picture of Odie's leash and replaces two unsupported divisions with a quotient routine. It builds a raw disk and substitutes 64 PARK0 stamps for scrambled title figures. It also draws a simple font for the text, because the original one isn't in the archive. The driver takes the leash and the footprints from the LEASH graphics. Where the hardware had them is inferred from the program and artwork.
 
 ## Build it yourself
 
@@ -60,7 +64,7 @@ For Chimera Beast, use `git apply ../patches/chimerab-without-mcu.patch` and add
 There are no schematics for the two Atari boards. What was read from the programs, what was compared and what is a guess is in [docs/packrat-t11.md](docs/packrat-t11.md) and at the top of each driver.
 
 - **Peter Pack Rat:** the picture was compared with a screenshot by Dutchman2000 from his own emulation. 150 of 150 random points have the same color. The clocks and the speed of the music are guesses.
-- **Garfield's Quest:** the colors, hardware timing and graphics bank selection remain uncertain. The screenshots illustrate an experimental reconstruction.
+- **Garfield's Quest:** the picture was compared with the [screenshots of another version](https://forums.arcade-museum.com/threads/ataris-garfield-arcade-game-roms.557678/page-9#post-5165126) that Dutchman2000 posted. With the letters from his pictures, the instructions and the high scores are the same dot for dot, except for the color of the background. The timing, the color of the footprints and what is drawn in front of what are guesses.
 
 If you know one of these boards, please open an issue.
 
@@ -68,7 +72,7 @@ If you know one of these boards, please open an issue.
 
 - Dutchman2000 found, rebuilt and released both Atari games
 - Aesthetic-Engine wrote the driver for Garfield's Quest that this one is based on, and Aaron Giles the one for Atari System 2 behind it
-- Andrei Kiralv, with Red (Claude, by Anthropic), who worked out the Peter Pack Rat board and wrote its driver, the changes for the other games and the tools
-- Coda (Codex) checked the controls, corrected the coordinate calculations and added the experimental route graphics mapping
+- Andrei Kiralv, with Red (Claude, by Anthropic), who worked out the Peter Pack Rat board and wrote its driver, the colors, the text and the leash in Garfield's Quest, the changes for the other games and the tools
+- Coda (Codex) checked the controls, corrected the coordinate calculations and found the footprints
 
 The code is under the [BSD 3-Clause license](LICENSE), like most of MAME, so it can go there. MAME as a whole is under the GPL, version 2 or later, and so is the program in the releases. The games belong to their owners.

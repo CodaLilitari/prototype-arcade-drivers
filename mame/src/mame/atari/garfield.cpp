@@ -31,7 +31,8 @@
     014002          R     Debug switches
     016000          R     Sound response
     020000-033777   R/W   Alphanumerics RAM (64x48)
-    034000-037777   R/W   Motion object RAM (256 x 4 words, System 2 format)
+    034000-037777   R/W   Motion object RAM (256 x 4 words, System 2 format
+                          with palette and priority swapped)
     040000-047777   R/W   Playfield RAM (64x32 stamps)
     050000            W   Disk select/reset ("OUTPUT0"/"selres")
     100000-177777   R     Program ROM
@@ -56,10 +57,14 @@
     16-bit bitplane words.  The program's load lists read 64K at a time,
     one half of the DRAM.
     The program XORs color indices with 15.  The driver stores stamp pixels
-    inverted to map source pen 0 to transparent pen 15.  The color RAM
-    intensity bits are treated as active low, because the
-    program's gray ramps and sprite palettes use intensity 0 (inferred;
-    System 2 itself is active high).
+    inverted to map source pen 0 to transparent pen 15.  All 16 bits of the
+    color RAM are active low (System 2 itself is active high).  This gives
+    exactly the colors in the screenshots Dutchman2000 posted in November
+    2026: the gray ramps, the logo, the outlines (EEE4) and the text in
+    cyan (F300), white (0000), black (FFFF) and red (0FF0).  Only the
+    background differs.  It is E4E4 (green) here, and blue on the title
+    screen and a lighter green in the park there.  The label in the
+    screenshots is Aug 1 1984, so it may be another version.
 
     The released program reaches attract and accepts Start, but does not load
     any graphics, and it stops when the player moves. This version of the
@@ -68,8 +73,8 @@
     program as it was released.
 
     Based on Aesthetic-Engine's driver (branch garfield-research, 71fed27).
-    Changes by Red (Claude Opus 5.6): colors of the playfield at 40 and of
-    the text at 80, raw disk image.
+    Changes by Red (Claude Opus 5.6): raw disk image, active low colors,
+    colors of the playfield at 40 and of the text at C0, stand-in font.
     Follow-up by Coda (Codex): corrected converter arithmetic and ROM
     checksums, inferred LEASH mapping for the route stamps.
 
@@ -82,26 +87,32 @@
       raw sectors, so it cannot be used as is.
     - The program uses two EIS DIV instructions (0xA830, 0xA83E), which the
       T-11 does not implement; the game traps as soon as the player moves.
-    - Object type 50 (spawned by both object lists, 0xD856 and 0xD878) has
-      a zero frame table (0xDB24), so the drawer parses low RAM as picture
-      data.  That is where motion object codes 0x400 and above come from.
+    - Object type 50 is Odie's leash.  The routine at 0x9DE2 builds its
+      picture at 0x089C from line segments, stamps 0x200-0x23F, which are
+      the first 64 in LEASH.  The frame table at 0xDB24 should have this
+      address, but has 0, so the drawer parses low RAM as picture data.
       In gameplay the extra objects make the VBLANK work overrun a frame,
       the 32V band counter is not cleared, and no motion objects show.
+      The converter fills in the address and puts an end mark at 0x089C at
+      the start, because the title screen has a leash that nothing builds.
+      Dutchman2000's screenshots of another version, which show the leash
+      in the park, are labelled "VMO link fixed".
     - The DMA destination format is a guess (bit 15 = graphics DRAM,
       offset in 8-byte units).
     - The completion timing is a guess; see disk_select_w.
     - Sound program is unavailable. Hardware notes disagree on the sound chips:
       a 2020 account says Quad POKEY; the archive's SPEC.TXT says Yamaha.
-    - Alphanumerics character ROM is not available.
+    - Alphanumerics character ROM is not available. The converter draws a
+      simple one and places it with the program's own letter table (0xD5B0).
     - The route descriptors at 0xFC38-0xFCB7 set bit 10. Only LEASH
-      stamps 0x40-0x57 match the eight directions and use pen 14, the
+      stamps 0x40-0x57 (footprints) match the eight directions and use pen 14, the
       only pen that differs between the two park palettes. Map those
       words separately. The physical bank select is unverified.
       Other playfield palette and priority bits still assume System 2.
     - Video timing and the alphanumerics layout are copied from System 2.
-      The 0x40-0x43 entries of list 3 now fall in the playfield palette.
-      The text base at 0x80 and index inversion are inferred. The missing
-      character ROM prevents a visual check.
+    - The program loads the same text colors at 0x80 and 0xC0.  The sizes
+      in SPEC.TXT (4x16 colors for motion objects, 8x16 for the playfield,
+      8x4 for the text) put the text at 0xC0.
     - Scroll register format is copied from System 2.  The program scrolls
       in the first gameplay scene (camera code at 0xAA14 feeding the VBLANK
       copy at 0x9672), and with the System 2 format the scene stays coherent
@@ -403,29 +414,12 @@ void garfield_state::disk_dma_write(uint16_t dest, uint32_t offset, uint8_t data
 
 rgb_t garfield_state::RRRRGGGGBBBBIIII(uint32_t raw)
 {
-	// System 2 color RAM format, except for the intensity polarity
-	static constexpr int ZB = 115, Z3 = 78, Z2 = 37, Z1 = 17, Z0 = 9;
-
-	static constexpr int intensity_table[16] =
-	{
-		0, ZB+Z0, ZB+Z1, ZB+Z1+Z0, ZB+Z2, ZB+Z2+Z0, ZB+Z2+Z1, ZB+Z2+Z1+Z0,
-		ZB+Z3, ZB+Z3+Z0, ZB+Z3+Z1, ZB+Z3+Z1+Z0,ZB+ Z3+Z2, ZB+Z3+Z2+Z0, ZB+Z3+Z2+Z1, ZB+Z3+Z2+Z1+Z0
-	};
-
-	static constexpr int color_table[16] =
-	{
-		0x0, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xe, 0xf, 0xf
-	};
-
-	// The program's gray ramps and sprite palettes use intensity 0, so the
-	// intensity bits are treated as active low here (inferred; System 2 is
-	// active high).
-	int const i = intensity_table[~raw & 15];
-	uint8_t const r = (color_table[(raw >> 12) & 15] * i) >> 4;
-	uint8_t const g = (color_table[(raw >> 8) & 15] * i) >> 4;
-	uint8_t const b = (color_table[(raw >> 4) & 15] * i) >> 4;
-
-	return rgb_t(r, g, b);
+	// The layout is the one of System 2, but all 16 bits are active low.
+	// Every color in the screenshots that Dutchman2000 posted in November
+	// 2026 is the inverted nibble times the inverted intensity plus 2.
+	raw = ~raw;
+	int const i = (raw & 15) + 2;
+	return rgb_t(((raw >> 12) & 15) * i, ((raw >> 8) & 15) * i, ((raw >> 4) & 15) * i);
 }
 
 
@@ -433,10 +427,9 @@ TILE_GET_INFO_MEMBER(garfield_state::get_alpha_tile_info)
 {
 	uint16_t const data = m_alpha_tilemap->basemem_read(tile_index);
 	int const code = data & 0x3ff;
-	// Apply the inferred color-index inversion to the alpha layer too
-	// (pen inverted when the ROM is loaded, low two color bits here).
-	int const color = ((data >> 13) & 0x07) ^ 3;
-	tileinfo.set(0, code, color, 0);
+	// Bits 14 and 15 give cyan, white, black and red text, as in the
+	// screenshots. The program never sets bit 13.
+	tileinfo.set(0, code, data >> 14, 0);
 }
 
 
@@ -449,7 +442,7 @@ TILE_GET_INFO_MEMBER(garfield_state::get_playfield_tile_info)
 	if (data >= 0x0640 && data <= 0x0657)
 		tileinfo.set(3, data & 0x7f, 1, 0);
 	else
-		tileinfo.set(2, code, (data >> 11) & 3, 0);
+		tileinfo.set(2, code, (data >> 11) & 7, 0);
 	tileinfo.category = (~data >> 14) & 3;
 }
 
@@ -535,7 +528,11 @@ uint32_t garfield_state::screen_update(screen_device &screen, bitmap_ind16 &bitm
 }
 
 
-// motion objects use the System 2 format; pictures come from the 1024-stamp graphics DRAM
+// Motion objects use the System 2 format; pictures come from the 1024-stamp graphics DRAM.
+// The palette is in bits 14 and 15, as for the text. Jon has 0x6000 and gets the gray ramp
+// in palette 1, which the program loads for the title screen. Garfield and Odie have 0x2000
+// and get the one in palette 0. In the screenshots by Dutchman2000, all three have the same
+// number of dots of each shade as here.
 const atari_motion_objects_config garfield_state::s_mob_config =
 {
 	1,                  // index to which gfx system
@@ -554,14 +551,14 @@ const atari_motion_objects_config garfield_state::s_mob_config =
 
 	{{ 0,0,0,0x07f8 }}, // mask for the link
 	{{ 0,0x03ff,0,0 }}, // mask for the code index
-	{{ 0,0,0,0x3000 }}, // mask for the color
+	{{ 0,0,0,0xc000 }}, // mask for the color
 	{{ 0,0,0xffc0,0 }}, // mask for the X position
 	{{ 0x7fc0,0,0,0 }}, // mask for the Y position
 	{{ 0 }},            // mask for the width, in tiles
 	{{ 0,0x3800,0,0 }}, // mask for the height, in tiles
 	{{ 0,0x4000,0,0 }}, // mask for the horizontal flip
 	{{ 0 }},            // mask for the vertical flip
-	{{ 0,0,0,0xc000 }}, // mask for the priority
+	{{ 0,0,0,0x3000 }}, // mask for the priority
 	{{ 0,0x8000,0,0 }}, // mask for the neighbor
 	{{ 0 }},            // mask for absolute coordinates
 
@@ -603,15 +600,20 @@ static const gfx_layout anlayout =
 
 
 static GFXDECODE_START( gfx_garfield )
-	GFXDECODE_ENTRY( "chars",  0, anlayout,   128, 8 )
+	GFXDECODE_ENTRY( "chars",  0, anlayout,   192, 8 )
 	GFXDECODE_RAM( "gfxram", 0, stamplayout, 0, 4 )    // motion objects
-	GFXDECODE_RAM( "gfxram", 0, stamplayout, 64, 4 )  // playfield
-	GFXDECODE_ENTRY( "leash", 0, routelayout, 64, 4 )   // route markings
+	GFXDECODE_RAM( "gfxram", 0, stamplayout, 64, 8 )  // playfield
+	GFXDECODE_ENTRY( "leash", 0, routelayout, 64, 4 )   // leash and footprints
 GFXDECODE_END
 
 
 void garfield_state::machine_start()
 {
+	// Only the leash uses motion object pictures 200-23F
+	m_mob->gfx_lookup()[2] = 3;
+	for (int i = 0; i < 0x80; i++)
+		m_mob->code_lookup()[0x200 + i] = i;
+
 	m_disk_timer = timer_alloc(FUNC(garfield_state::disk_command_done), this);
 
 	save_item(NAME(m_interrupt_enable));
@@ -745,15 +747,16 @@ ROM_START( garfield )
 	// Rebuilt from source by Dutchman2000, not dumped from hardware. Changed by
 	// tools/make_garfield_set.py, so that the game loads its graphics and keeps running
 	ROM_REGION( 0x10000, "maincpu", 0 )
-	ROM_LOAD16_BYTE( "garfield_n1.bin", 0x8000, 0x2000, BAD_DUMP CRC(7aa6a575) SHA1(167e0e19ebb968ed1d4f3b6ec21f7c72ffaf8355) )
-	ROM_LOAD16_BYTE( "garfield_l1.bin", 0x8001, 0x2000, BAD_DUMP CRC(8f74422f) SHA1(5bcd00f3b0e9dd6512cda94a03298c60c2f82d3d) )
-	ROM_LOAD16_BYTE( "garfield_j1.bin", 0xc000, 0x2000, BAD_DUMP CRC(6b29bb07) SHA1(aa5db3d18893f44a4e02e5e49a4b318e340f3b54) )
-	ROM_LOAD16_BYTE( "garfield_h1.bin", 0xc001, 0x2000, BAD_DUMP CRC(5cabfb9b) SHA1(64c5ad199ffc0735d12a5ec1ce01b88702f4c331) )
+	ROM_LOAD16_BYTE( "garfield_n1.bin", 0x8000, 0x2000, BAD_DUMP CRC(835070b6) SHA1(a00e1f748d209fb1ade6ba6b2bbdabf616284d93) )
+	ROM_LOAD16_BYTE( "garfield_l1.bin", 0x8001, 0x2000, BAD_DUMP CRC(e433299b) SHA1(1bf132c49d15a3fa81d1edd26cadd1791a649993) )
+	ROM_LOAD16_BYTE( "garfield_j1.bin", 0xc000, 0x2000, BAD_DUMP CRC(4e1d1a96) SHA1(20f6054bcb0288c2afa26bf9c2b7729a892cf5b8) )
+	ROM_LOAD16_BYTE( "garfield_h1.bin", 0xc001, 0x2000, BAD_DUMP CRC(7e8f8f97) SHA1(fa8a565ea7c667796f0d55360e64e27d737465a1) )
 
 	// SPEC.TXT lists 1024 8x8, 2bpp alpha stamps (16K); ROM packaging is unknown.
-	// Invert alpha pixels to model the same inferred color addressing.
+	// This one is not from Atari. tools/make_garfield_set.py draws it. The pixels
+	// are inverted like the stamps, so that 0 is transparent
 	ROM_REGION( 0x4000, "chars", ROMREGION_ERASE00 | ROMREGION_INVERT )
-	ROM_LOAD( "garfield_alpha.bin", 0x0000, 0x4000, NO_DUMP )
+	ROM_LOAD( "garfield_alpha.bin", 0x0000, 0x4000, BAD_DUMP CRC(8820d46f) SHA1(dbfdacbdf1fdf3bc5b42d84f3b645e2e8dd53099) )
 
 	ROM_REGION( 0x4000, "leash", ROMREGION_INVERT )
 	ROM_LOAD( "leash.bin", 0, 0x4000, CRC(f517c9a9) SHA1(a970a7064061b2e2c84c382d63f21c8b6e14c1d0) )
