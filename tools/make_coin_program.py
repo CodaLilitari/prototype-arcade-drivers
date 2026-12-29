@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Assembles the coin program that is built into the Space Lords driver.
+"""Assembles the coin programs that are built into the drivers for Space Lords and Elimination.
 
-It stands in for the sound program of the Gauntlet board, which isn't in the release of the
-game. It makes no sound. It only counts coins and answers command 3 of the main program with
-four 2-bit counters, one for each coin slot.
+They stand in for the sound programs, which aren't in the releases of the games. They make no
+sound. They only count coins and answer command 3 of the main program with 2-bit counters, one
+for each coin slot. The board of Gauntlet has four slots, and System 1 has three.
 
-Prints the two tables for mame/src/mame/atari/spacelords.cpp.
+Prints the tables for the drivers in mame/src/mame/atari.
 """
 
 ORG = 0xC000
+# where the board has the commands, the coin switches and the answers, the bit of every coin slot,
+# and what acknowledges the interrupt
+BOARDS = {
+    "spacelords.cpp": {"COMMAND": "$1010", "COINS": "$1020", "ANSWER": "$1000", "BITS": "$08,$04,$02,$01", "ACK": "STA $1830"},
+    "elimination.cpp": {"COMMAND": "$1810", "COINS": "$1820", "ANSWER": "$1810", "BITS": "$01,$02,$04,$00", "ACK": ""}}
 SRC = """
 start:  SEI
         CLD
@@ -19,8 +24,8 @@ start:  SEI
 clear:  STA $00,X
         DEX
         BPL clear
-        LDA $1010      ; drop a command that came during the reset
-loop:   LDA $1020      ; coin switches, active low, slot 1 is bit 3
+        LDA COMMAND    ; drop a command that came during the reset
+loop:   LDA COINS      ; coin switches, active low
         EOR #$FF
         STA $01
         LDX #$00
@@ -52,17 +57,17 @@ next:   INX
         LDY #$00       ; wait about a millisecond
 wait:   DEY
         BNE wait
-        STA $1830      ; acknowledge the interrupt, which is not used
+        ACK            ; the interrupt, which is not used
         JMP loop
 nmi:    PHA
-        LDA $1010      ; command from the main program
+        LDA COMMAND     ; command from the main program
         CMP #$03
         BNE done
         LDA $00
-        STA $1000
+        STA ANSWER
 done:   PLA
 irq:    RTI
-bits:   .byte $08,$04,$02,$01
+bits:   .byte BITS
 one:    .byte $01,$04,$10,$40
 field:  .byte $03,$0C,$30,$C0
 """
@@ -76,11 +81,14 @@ OPS = {  # immediate, zero page, zero page X, absolute, absolute X
     'ADC': (0x69, 0x65, 0x75, 0x6D, 0x7D), 'INC': (None, 0xE6, 0xF6, 0xEE, 0xFE), 'JMP': (None, None, None, 0x4C, None)}
 
 
-def assemble():
+def assemble(board):
+    source = SRC
+    for name, value in board.items():
+        source = source.replace(name, value)
     labels = {}
     for run in (0, 1):
         out = bytearray()
-        for line in SRC.split('\n'):
+        for line in source.split('\n'):
             line = line.split(';')[0].rstrip()
             if ':' in line:
                 name, line = line.split(':', 1)
@@ -117,6 +125,7 @@ def table(data):
 
 
 if __name__ == "__main__":
-    program, vectors = assemble()
-    print("f_coin_program, at $C000:\n" + table(program))
-    print("vectors, at $FFFA:\n" + table(vectors))
+    for driver, board in BOARDS.items():
+        program, vectors = assemble(board)
+        print(driver + "\nf_coin_program, at $C000:\n" + table(program))
+        print("vectors, at $FFFA:\n" + table(vectors))

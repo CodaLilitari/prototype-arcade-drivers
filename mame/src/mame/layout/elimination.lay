@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+license:BSD-3-Clause
+copyright-holders:Andrei Kiralv
+
+Elimination: the boxes on the screen are the buttons of player 1, and there are buttons for coins and start
+-->
+<mamelayout version="2">
+	<element name="box" defstate="0">
+		<rect state="1"><color red="1.0" green="1.0" blue="1.0" alpha="0.25" /></rect>
+	</element>
+	<element name="coin" defstate="0">
+		<rect state="0"><color red="0.0" green="0.0" blue="0.53" /></rect>
+		<rect state="1"><color red="0.8" green="0.0" blue="0.0" /></rect>
+		<text string="INSERT COIN"><color red="1.0" green="1.0" blue="1.0" /><bounds x="0" y="0.25" width="1" height="0.5" /></text>
+	</element>
+	<element name="one" defstate="0">
+		<rect state="0"><color red="0.0" green="0.0" blue="0.53" /></rect>
+		<rect state="1"><color red="0.8" green="0.0" blue="0.0" /></rect>
+		<text string="1 PLAYER"><color red="1.0" green="1.0" blue="1.0" /><bounds x="0" y="0.25" width="1" height="0.5" /></text>
+	</element>
+	<element name="two" defstate="0">
+		<rect state="0"><color red="0.0" green="0.0" blue="0.53" /></rect>
+		<rect state="1"><color red="0.8" green="0.0" blue="0.0" /></rect>
+		<text string="2 PLAYERS"><color red="1.0" green="1.0" blue="1.0" /><bounds x="0" y="0.25" width="1" height="0.5" /></text>
+	</element>
+
+	<view name="Screen and buttons">
+		<screen index="0"><bounds x="0" y="0" width="6720" height="5040" /></screen>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x01"><bounds x="0" y="0" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x02"><bounds x="2240" y="0" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x04"><bounds x="4480" y="0" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x08"><bounds x="0" y="1344" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x10"><bounds x="4480" y="1344" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x20"><bounds x="0" y="2688" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x40"><bounds x="2240" y="2688" width="2240" height="1344" /></element>
+		<element ref="box" inputtag="PLAYER1" inputmask="0x80"><bounds x="4480" y="2688" width="2240" height="1344" /></element>
+		<element ref="coin" inputtag="1820" inputmask="0x0001"><bounds x="40" y="5100" width="2160" height="440" /></element>
+		<element ref="one" inputtag="F60000" inputmask="0x0001"><bounds x="2280" y="5100" width="2160" height="440" /></element>
+		<element ref="two" inputtag="F60000" inputmask="0x0002"><bounds x="4520" y="5100" width="2160" height="440" /></element>
+	</view>
+</mamelayout>

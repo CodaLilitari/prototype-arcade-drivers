@@ -1,0 +1,125 @@
+# Replacement questions for Elimination (Atari Games, 1985).
+#
+# The original questions are lost. These are new ones, written for the emulator.
+#
+# A line with a topic starts with "==". Then every line is one category:
+#   TITLE = item | item | item ...
+# A letter in brackets behind the title marks categories of the same topic that
+# overlap. The game never mixes them on one board.
+#
+# A word can have 13 letters. A category needs at least 7 items.
+
+== FAME
+JAZZ MUSICIANS [A] = Miles Davis | Louis Armstrong | Duke Ellington | Count Basie | John Coltrane | Charlie Parker | Dizzy Gillespie | Billie Holiday | Thelonious Monk | Benny Goodman
+COMPOSERS [A] = Mozart | Bach | Chopin | Vivaldi | Brahms | Haydn | Verdi | Schubert | Beethoven | Handel
+PAINTERS = Rembrandt | Vincent van Gogh | Claude Monet | Renoir | Vermeer | Paul Cezanne | Goya | Matisse | Botticelli | Edward Hopper
+EXPLORERS = Marco Polo | Magellan | James Cook | Vasco da Gama | Roald Amundsen | Henry Hudson | Leif Erikson | Ibn Battuta | Ernest Shackleton | Christopher Columbus
+INVENTORS = Thomas Edison | Alexander Graham Bell | James Watt | Samuel Morse | Eli Whitney | Rudolf Diesel | Nikola Tesla | Johannes Gutenberg | George Eastman | Elisha Otis
+ASTRONAUTS = Neil Armstrong | Sally Ride | John Glenn | Buzz Aldrin | Alan Shepard | Gus Grissom | Jim Lovell | Gene Cernan | Michael Collins | Wally Schirra
+PHILOSOPHERS [B] = Plato | Aristotle | Socrates | Immanuel Kant | David Hume | Spinoza | Confucius | Epicurus | Hegel | Kierkegaard
+MATH WIZARDS [B] = Euclid | Carl Friedrich Gauss | Leonhard Euler | Fermat | Riemann | Hypatia | Fibonacci | Ramanujan | Emmy Noether | Georg Cantor
+PHYSICISTS [B] = Albert Einstein | Niels Bohr | Max Planck | Heisenberg | Schrodinger | Enrico Fermi | Paul Dirac | Michael Faraday | James Clerk Maxwell | Lise Meitner
+NOVELISTS [C] = Jane Austen | Mark Twain | Charles Dickens | Leo Tolstoy | Dostoyevsky | Virginia Woolf | Ernest Hemingway | Herman Melville | Mary Shelley | Jack London
+POETS [C] = Emily Dickinson | Robert Frost | Walt Whitman | John Keats | Lord Byron | Sappho | Pablo Neruda | Langston Hughes | Robert Burns | Rilke
+FILM DIRECTORS [D] = Alfred Hitchcock | Orson Welles | Akira Kurosawa | Fritz Lang | Ingmar Bergman | Billy Wilder | John Ford | Federico Fellini | Stanley Kubrick | Frank Capra
+SILENT MOVIE STARS [D] = Charlie Chaplin | Buster Keaton | Harold Lloyd | Mary Pickford | Lillian Gish | Rudolph Valentino | Clara Bow | Lon Chaney | Douglas Fairbanks | Theda Bara
+CHESS CHAMPIONS = Bobby Fischer | Boris Spassky | Anatoly Karpov | Garry Kasparov | Mikhail Tal | Tigran Petrosian | Capablanca | Emanuel Lasker | Max Euwe | Alexander Alekhine
+TENNIS PLAYERS = Bjorn Borg | John McEnroe | Chris Evert | Billie Jean King | Arthur Ashe | Martina Navratilova | Rod Laver | Jimmy Connors | Ilie Nastase | Althea Gibson
+BASEBALL PLAYERS = Babe Ruth | Willie Mays | Jackie Robinson | Hank Aaron | Ty Cobb | Lou Gehrig | Joe DiMaggio | Ted Williams | Mickey Mantle | Roberto Clemente
+BOXERS = Muhammad Ali | Joe Frazier | George Foreman | Rocky Marciano | Joe Louis | Jack Dempsey | Sugar Ray Robinson | Sonny Liston | Jack Johnson | Floyd Patterson
+ROMAN EMPERORS [E] = Augustus | Nero | Caligula | Hadrian | Trajan | Claudius | Tiberius | Vespasian | Marcus Aurelius | Diocletian
+FAMOUS QUEENS [E] = Cleopatra | Nefertiti | Victoria | Marie Antoinette | Catherine the Great | Isabella of Castile | Boudica | Mary Stuart | Zenobia | Anne Boleyn
+GREEK GODS = Zeus | Apollo | Hermes | Ares | Poseidon | Hades | Athena | Artemis | Dionysus | Hephaestus
+PIRATES = Blackbeard | Captain Kidd | Anne Bonny | Calico Jack | Henry Morgan | Mary Read | Black Bart | Stede Bonnet | Jean Lafitte | Grace O'Malley
+FASHION DESIGNERS = Coco Chanel | Christian Dior | Yves St Laurent | Pierre Cardin | Ralph Lauren | Giorgio Armani | Calvin Klein | Mary Quant | Givenchy | Schiaparelli
+
+== POP CULTURE
+BALLROOM DANCES = Tango | Waltz | Foxtrot | Rumba | Samba | Cha Cha | Paso Doble | Quickstep | Mambo | Jive
+CARD GAMES [A] = Poker | Bridge | Gin Rummy | Hearts | Canasta | Whist | Pinochle | Cribbage | Euchre | Blackjack
+BOARD GAMES [A] = Chess | Checkers | Backgammon | Monopoly | Scrabble | Parcheesi | Risk | Go | Clue | Stratego
+HATS = Bowler | Fedora | Sombrero | Beret | Top Hat | Stetson | Bonnet | Panama | Deerstalker | Pillbox
+DESSERTS [B] = Apple Pie | Ice Cream | Tiramisu | Cheesecake | Rice Pudding | Brownies | Strudel | Jello | Baked Alaska | Eclair
+CANDY [B] = Licorice | Taffy | Fudge | Jelly Beans | Lollipop | Caramel | Gumdrop | Peppermint | Marshmallow | Nougat
+BREADS [B] = Bagel | Croissant | Pita | Baguette | Rye | Sourdough | Pretzel | Pumpernickel | Muffin | Ciabatta
+CHEESES = Cheddar | Brie | Gouda | Swiss | Feta | Parmesan | Camembert | Edam | Gorgonzola | Mozzarella
+PASTA = Spaghetti | Macaroni | Linguine | Rigatoni | Fettuccine | Penne | Ravioli | Lasagna | Vermicelli | Tortellini
+FABRICS = Silk | Denim | Velvet | Cotton | Linen | Wool | Satin | Corduroy | Flannel | Nylon
+COMIC STRIPS = Peanuts | Garfield | Blondie | Beetle Bailey | Dick Tracy | Popeye | Krazy Kat | Doonesbury | Prince Valiant | Hagar the Horrible
+ARCADE GAMES = Asteroids | Centipede | Space Invaders | Pac-Man | Donkey Kong | Defender | Missile Command | Marble Madness | Frogger | Galaga
+ROCK BANDS = The Beatles | Rolling Stones | Led Zeppelin | Pink Floyd | Queen | The Who | The Doors | Black Sabbath | Aerosmith | The Kinks
+TV WESTERNS = Bonanza | Gunsmoke | Rawhide | Maverick | The Rifleman | Wagon Train | The Virginian | Have Gun Will Travel | The Lone Ranger | The Big Valley
+MUSICALS = West Side Story | Oklahoma | Cats | Hair | Grease | Evita | My Fair Lady | South Pacific | Cabaret | Kiss Me Kate
+CAR MAKERS = Ford | Toyota | Ferrari | Volvo | Porsche | Chevrolet | Honda | Fiat | Renault | Cadillac
+SPORTS = Tennis | Hockey | Golf | Rugby | Cricket | Fencing | Judo | Rowing | Volleyball | Badminton
+HAIR STYLES = Pony Tail | Mohawk | Crew Cut | Beehive | Afro | Pigtails | Page Boy | Dreadlocks | Mullet | Bouffant
+TOYS [A] = Yo-Yo | Teddy Bear | Slinky | Hula Hoop | Jump Rope | Rubik's Cube | Spinning Top | Frisbee | Doll House | Building Blocks
+COFFEE DRINKS = Espresso | Cappuccino | Caffe Latte | Mocha | Irish Coffee | Cafe au Lait | Macchiato | Turkish Coffee | Americano | Ristretto
+
+== IMAGINATION
+THINGS THAT FLY [A] = Kite | Helicopter | Airplane | Balloon | Glider | Rocket | Paper Plane | Boomerang | Witch's Broom | Magic Carpet
+THINGS THAT SPIN [A] = Top | Ceiling Fan | Record | Washing Machine | Ballerina | Windmill | Carousel | Propeller | Roulette Wheel | Tornado
+THINGS THAT ARE ROUND [A] = Basketball | Coin | Globe | Orange | Pizza | Button | Full Moon | Dinner Plate | Doughnut | Crystal Ball
+THINGS WITH KEYS [B] = Piano | Typewriter | Accordion | Jailer | Computer | Map | Pipe Organ | Janitor | Adding Machine | Saxophone
+THINGS WITH STRINGS [B] = Violin | Puppet | Tennis Racket | Guitar | Archer's Bow | Harp | Apron | Banjo | Tea Bag | Ukulele
+THINGS THAT MELT [C] = Snowman | Candle | Butter | Ice Cube | Chocolate | Glacier | Popsicle | Solder | Icicle | Crayon
+THINGS THAT ARE HOT [C] = Oven | Volcano | Sun | Chili Pepper | Sauna | Campfire | Toaster | Lava | Branding Iron | Fresh Coffee
+THINGS WITH TEETH [D] = Comb | Saw | Zipper | Gear | Rake | Shark | Crocodile | Vampire | Beaver | Jack-O- Lantern
+THINGS WITH A TAIL [D] = Comet | Monkey | Peacock | Tadpole | Tuxedo | Mermaid | Donkey | Lizard | Scorpion | Fox
+SPOOKY CREATURES [D] = Ghost | Werewolf | Zombie | Mummy | Goblin | Banshee | Ghoul | Skeleton | Poltergeist | Bogeyman
+THINGS THAT ARE YELLOW [E] = Lemon | Taxi | Banana | Canary | School Bus | Sunflower | Mustard | Egg Yolk | Daffodil | Rubber Duck
+THINGS WITH WHEELS [E] = Bicycle | Roller Skate | Wagon | Skateboard | Tractor | Wheelbarrow | Shopping Cart | Rickshaw | Stagecoach | Baby Buggy
+THINGS THAT RING [F] = Telephone | Doorbell | Alarm Clock | Church Bell | Cash Register | Sleigh Bells | Fire Alarm | School Bell
+THINGS WITH PAGES [F] = Book | Atlas | Diary | Magazine | Phone Book | Calendar | Newspaper | Dictionary | Comic Book | Passport
+THINGS WITH NUMBERS [F] = Clock | Ruler | Dartboard | Calculator | Price Tag | License Plate | Scoreboard | Lottery Ticket | Bathroom Scale | Football Jersey
+THINGS IN A CIRCUS = Clown | Trapeze | Lion Tamer | Juggler | Ringmaster | Stilt Walker | Big Top | Acrobat | Tightrope | Fire Eater
+THINGS IN A CASTLE = Moat | Dungeon | Throne | Watch Tower | Knight | Portcullis | Court Jester | Suit of Armor | Tapestry | Catapult
+THINGS THAT ARE STICKY = Glue | Honey | Tar | Chewing Gum | Maple Syrup | Flypaper | Postage Stamp | Jam | Cotton Candy | Spider Web
+THINGS THAT GO UP AND DOWN = Elevator | Seesaw | Escalator | Stock Market | Drawbridge | Window Shade | Pogo Stick | Trampoline | Barber Chair | The Tide
+
+== SCIENCE AND NATURE
+PLANETS [A] = Mercury | Venus | Earth | Mars | Jupiter | Saturn | Uranus | Neptune
+METALS [A] = Iron | Copper | Nickel | Zinc | Silver | Tin | Cobalt | Titanium | Platinum | Tungsten
+GASES [A] = Oxygen | Helium | Neon | Nitrogen | Hydrogen | Argon | Krypton | Xenon | Methane | Ozone
+TREES [B] = Oak | Maple | Birch | Willow | Beech | Elm | Spruce | Cedar | Poplar | Sycamore
+FRUITS [B] = Apple | Banana | Cherry | Grape | Mango | Pineapple | Strawberry | Papaya | Apricot | Raspberry
+VEGETABLES [B] = Carrot | Cabbage | Spinach | Broccoli | Turnip | Cauliflower | Celery | Radish | Asparagus | Parsnip
+FLOWERS [B] = Tulip | Daisy | Orchid | Carnation | Daffodil | Marigold | Lily | Geranium | Petunia | Chrysanthemum
+BIRDS = Robin | Eagle | Sparrow | Heron | Pelican | Falcon | Magpie | Owl | Nightingale | Woodpecker
+FISH = Trout | Salmon | Tuna | Herring | Halibut | Cod | Mackerel | Sardine | Flounder | Barracuda
+INSECTS = Beetle | Ant | Moth | Cricket | Wasp | Dragonfly | Termite | Ladybug | Grasshopper | Mosquito
+GEMSTONES [C] = Ruby | Emerald | Sapphire | Topaz | Opal | Garnet | Amethyst | Diamond | Aquamarine | Jade
+ROCKS [C] = Granite | Marble | Basalt | Limestone | Slate | Sandstone | Obsidian | Pumice | Shale | Gneiss
+BONES [D] = Femur | Tibia | Ulna | Humerus | Patella | Sternum | Clavicle | Scapula | Fibula | Mandible
+ORGANS OF THE BODY [D] = Heart | Liver | Kidney | Lung | Stomach | Brain | Pancreas | Spleen | Gall Bladder | Appendix
+WEATHER = Thunder | Drizzle | Hail | Blizzard | Fog | Rainbow | Hurricane | Sleet | Lightning | Frost
+DINOSAURS = Stegosaurus | Triceratops | Brontosaurus | Allosaurus | Iguanodon | Velociraptor | Ankylosaurus | Brachiosaurus | Diplodocus | Tyrannosaurus
+SNAKES = Cobra | Python | Rattlesnake | Boa Constrictor | Viper | Anaconda | Copperhead | Black Mamba | Sidewinder | Garter Snake
+DOG BREEDS = Poodle | Beagle | Collie | Bulldog | Dachshund | Great Dane | Greyhound | Terrier | Husky | Chihuahua
+WILD CATS = Lion | Tiger | Leopard | Cheetah | Jaguar | Lynx | Puma | Ocelot | Bobcat | Snow Leopard
+GROUPS OF STARS = Orion | Big Dipper | Cassiopeia | Pegasus | Andromeda | Scorpius | Cygnus | Perseus | Taurus | Gemini
+FIELDS OF SCIENCE = Physics | Chemistry | Biology | Botany | Geology | Astronomy | Zoology | Meteorology | Ecology | Genetics
+
+== GENERAL KNOWLEDGE
+RIVERS [A] = Amazon | Nile | Danube | Rhine | Volga | Ganges | Mississippi | Congo | Thames | Mekong
+U.S. STATES [A] = Texas | Ohio | Alaska | Maine | Nevada | Florida | Montana | Oregon | Vermont | Kansas
+CAPITALS = Paris | Vienna | Lima | Cairo | Oslo | Ottawa | Lisbon | Nairobi | Athens | Tokyo
+ISLANDS = Jamaica | Sicily | Iceland | Cuba | Madagascar | Tasmania | Crete | Bermuda | Malta | Borneo
+MOUNTAINS [B] = Everest | Kilimanjaro | Matterhorn | Fuji | Mont Blanc | Rainier | Vesuvius | Pikes Peak | Annapurna | Etna
+DESERTS [B] = Sahara | Gobi | Mojave | Kalahari | Atacama | Negev | Namib | Sonoran | Great Sandy Desert | Painted Desert
+CURRENCIES [C] = Dollar | Yen | Franc | Peso | Rupee | Pound | Krone | Lira | Drachma | Guilder
+UNITS OF LENGTH [C] = Inch | Mile | Meter | Yard | Foot | Fathom | Furlong | Light Year | Kilometer | League
+PARTS OF A SHIP = Bow | Stern | Mast | Rudder | Anchor | Keel | Galley | Deck | Porthole | Crow's Nest
+KNOTS = Bowline | Square Knot | Sheepshank | Clove Hitch | Slip Knot | Granny Knot | Half Hitch | Windsor Knot | Fisherman's Knot | Figure Eight
+TOOLS [D] = Hammer | Wrench | Pliers | Chisel | Drill | Screwdriver | Mallet | Crowbar | Hacksaw | Soldering Iron
+KITCHEN ITEMS [D] = Ladle | Whisk | Spatula | Frying Pan | Colander | Rolling Pin | Can Opener | Cutting Board | Kettle | Cheese Grater
+FURNITURE = Table | Chair | Sofa | Desk | Bookcase | Wardrobe | Dresser | Footstool | Cabinet | Bench
+MONTHS = January | March | April | June | July | August | October | December | February | September
+INSTRUMENTS = Violin | Flute | Trumpet | Oboe | Cello | Harp | Clarinet | Trombone | Tuba | Bassoon
+SHAPES = Circle | Triangle | Square | Pentagon | Hexagon | Ellipse | Rhombus | Trapezoid | Octagon | Rectangle
+COLORS = Crimson | Turquoise | Magenta | Scarlet | Indigo | Maroon | Beige | Lavender | Khaki | Azure
+LANGUAGES = French | Latin | Swahili | Russian | Japanese | Greek | Hindi | Portuguese | Arabic | Finnish
+GREEK LETTERS = Alpha | Beta | Gamma | Delta | Omega | Sigma | Lambda | Epsilon | Theta | Kappa
+MILITARY RANKS = General | Colonel | Major | Captain | Sergeant | Corporal | Private | Lieutenant | Admiral | Commodore
+PUNCTUATION MARKS = Comma | Period | Colon | Semicolon | Hyphen | Apostrophe | Question Mark | Parenthesis | Quotation Mark | Exclamation Point
+POKER HANDS = Full House | Flush | Straight | One Pair | Two Pairs | Royal Flush | Three of a Kind | Four of a Kind | High Card
+TYPEFACES = Helvetica | Times Roman | Courier | Garamond | Futura | Bodoni | Baskerville | Palatino | Optima | Goudy

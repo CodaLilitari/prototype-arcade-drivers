@@ -4,11 +4,13 @@ Copyright 2026 Andrei Kiralv
 Developed by Andrei Kiralv with an AI collaborator, credited by name:
 
   Red (Claude, by Anthropic): the analysis of the Peter Pack Rat board and its driver,
-  the controls of Space Lords and the stand-ins for its missing parts, the changes for
-  Garfield's Quest and Chimera Beast, the tools and the documentation
+  the controls of Space Lords and Elimination and the stand-ins for their missing parts,
+  the new questions of Elimination, the changes for Garfield's Quest and Chimera Beast,
+  the tools and the documentation
 
 The driver for Garfield's Quest is based on work by Aesthetic-Engine and Aaron Giles,
-the one for Space Lords on work by Aaron Giles.
+the one for Space Lords on work by Aaron Giles. The one for Elimination uses his driver for
+Atari System 1 in MAME.
 The games were made by Atari, Atari Games and Jaleco. This project is not affiliated with them or
 their successors, nor with MAMEdev, and it contains no game data. MAME is a registered
 trademark of Gregory Ember.

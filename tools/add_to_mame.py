@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Copies the drivers of this repository into a copy of the MAME source.
+"""Copies the drivers of this repository into a copy of the MAME source, and writes the list of
+games for the build to src/mame/prototypes.flt.
 
 Usage: add_to_mame.py PATH_TO_MAME
 Made for MAME 0.289. It can be run again after a change.
@@ -9,7 +10,10 @@ import shutil
 import sys
 
 DRIVERS = {"atari/packrat_t11.cpp": ["peterpakt", "peterpakta"], "atari/garfield.cpp": ["garfield", "garfieldr"],
-           "atari/spacelords.cpp": ["spacelords"]}
+           "atari/spacelords.cpp": ["spacelords"], "atari/elimination.cpp": ["elimination", "eliminationq"]}
+OTHERS = ["atari/elimination.ipp", "layout/elimination.lay"]
+# This set of MAME has the BIOS for Elimination
+BIOS = ["atarisy1"]
 
 
 def main():
@@ -30,6 +34,11 @@ def main():
             if "\n" + game + "\n" not in text:
                 text = text.replace(heading, heading + game + "\n")
         print(driver)
+    for name in OTHERS:
+        shutil.copyfile(here / name, there / name)
+    # all games of these files, and single games of other files with a plus sign
+    lines = list(DRIVERS) + ["+" + game for game in BIOS]
+    (there / "prototypes.flt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     listing.write_text(text, encoding="utf-8", newline="\n")
 
 
