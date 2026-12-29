@@ -34,13 +34,14 @@ jobs:
         env:
           OVERRIDE_AR: llvm-ar
           ARCHOPTS: -fuse-ld=lld
-        run: make SUBTARGET=prototypes SOURCES=src/mame/atari/packrat_t11.cpp,src/mame/atari/garfield.cpp TOOLS=0 -j4
+        run: make SUBTARGET=prototypes SOURCES=src/mame/atari/packrat_t11.cpp,src/mame/atari/garfield.cpp,src/mame/atari/spacelords.cpp TOOLS=0 -j4
       - name: Check
         working-directory: mame-source
         run: |
           ./prototypes.exe -validate peterpakt
           ./prototypes.exe -validate garfield
           ./prototypes.exe -validate garfieldr
+          ./prototypes.exe -validate spacelords
           ./prototypes.exe -listfull
       - name: Pack
         run: |

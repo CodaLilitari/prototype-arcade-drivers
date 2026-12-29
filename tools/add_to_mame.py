@@ -8,7 +8,8 @@ import pathlib
 import shutil
 import sys
 
-DRIVERS = {"atari/packrat_t11.cpp": ["peterpakt", "peterpakta"], "atari/garfield.cpp": ["garfield", "garfieldr"]}
+DRIVERS = {"atari/packrat_t11.cpp": ["peterpakt", "peterpakta"], "atari/garfield.cpp": ["garfield", "garfieldr"],
+           "atari/spacelords.cpp": ["spacelords"]}
 
 
 def main():
