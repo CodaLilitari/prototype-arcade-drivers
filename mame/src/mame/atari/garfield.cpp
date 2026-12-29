@@ -76,7 +76,8 @@
     Changes by Red (Claude Opus 5.6): raw disk image, active low colors,
     colors of the playfield at 40 and of the text at C0, stand-in font.
     Follow-up by Coda (Codex): corrected converter arithmetic and ROM
-    checksums, inferred LEASH mapping for the route stamps.
+    checksums, inferred LEASH mapping for the route stamps, the error in
+    Odie's route and its correction.
 
     TODO:
     - Each pointer at 0xFCB8 selects an initial end marker. The converter
@@ -104,6 +105,14 @@
       a 2020 account says Quad POKEY; the archive's SPEC.TXT says Yamaha.
     - Alphanumerics character ROM is not available. The converter draws a
       simple one and places it with the program's own letter table (0xD5B0).
+    - Odie follows 48 directions at 0xFBCE and only runs while the
+      joystick points within 2/16 of a turn of the current one.  He misses
+      the third: he runs down, but his next point lies above him, because
+      the code at 0xA902 adds the vertical step without the change of sign
+      that his speed gets at 0xA968.  He runs on and leaves the screen.  In Dutchman2000's screenshot
+      of another version he is past this point.  The footprints have the
+      same error on the way up.  The set garfieldr corrects both signs, and
+      he takes all 48 steps, up to the picnic table.
     - The route descriptors at 0xFC38-0xFCB7 set bit 10. Only LEASH
       stamps 0x40-0x57 (footprints) match the eight directions and use pen 14, the
       only pen that differs between the two park palettes. Map those
@@ -765,7 +774,27 @@ ROM_START( garfield )
 	ROM_LOAD( "disk.raw", 0, 0xa0000, BAD_DUMP CRC(c7c23444) SHA1(c83fbb3bd2ab6987beb0c7904f64e3efcc8a36a7) )
 ROM_END
 
+ROM_START( garfieldr )
+	// The same with the switch --fix-route: Odie's next point and the footprints on
+	// the way up get the right sign. See the notes at the top
+	ROM_REGION( 0x10000, "maincpu", 0 )
+	ROM_LOAD16_BYTE( "garfield_n1.bin", 0x8000, 0x2000, BAD_DUMP CRC(835070b6) SHA1(a00e1f748d209fb1ade6ba6b2bbdabf616284d93) )
+	ROM_LOAD16_BYTE( "garfield_l1.bin", 0x8001, 0x2000, BAD_DUMP CRC(4fc1b05f) SHA1(436b79521dccd6d5c86c6e402821dc3cfb326df5) )
+	ROM_LOAD16_BYTE( "garfield_j1.bin", 0xc000, 0x2000, BAD_DUMP CRC(4e1d1a96) SHA1(20f6054bcb0288c2afa26bf9c2b7729a892cf5b8) )
+	ROM_LOAD16_BYTE( "garfield_h1.bin", 0xc001, 0x2000, BAD_DUMP CRC(2ed90e09) SHA1(c175f50789a9d874ca33b62d9fa32fd79e0978ea) )
+
+	ROM_REGION( 0x4000, "chars", ROMREGION_ERASE00 | ROMREGION_INVERT )
+	ROM_LOAD( "garfield_alpha.bin", 0x0000, 0x4000, BAD_DUMP CRC(8820d46f) SHA1(dbfdacbdf1fdf3bc5b42d84f3b645e2e8dd53099) )
+
+	ROM_REGION( 0x4000, "leash", ROMREGION_INVERT )
+	ROM_LOAD( "leash.bin", 0, 0x4000, CRC(f517c9a9) SHA1(a970a7064061b2e2c84c382d63f21c8b6e14c1d0) )
+
+	ROM_REGION( 0xa0000, "diskraw", 0 )
+	ROM_LOAD( "disk.raw", 0, 0xa0000, BAD_DUMP CRC(c7c23444) SHA1(c83fbb3bd2ab6987beb0c7904f64e3efcc8a36a7) )
+ROM_END
+
 } // anonymous namespace
 
 
 GAME( 1984, garfield, 0, garfield, garfield, garfield_state, empty_init, ROT0, "Atari", "Garfield's Quest (prototype)", MACHINE_NOT_WORKING | MACHINE_IS_INCOMPLETE | MACHINE_NO_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+GAME( 1984, garfieldr, garfield, garfield, garfield, garfield_state, empty_init, ROT0, "Atari", "Garfield's Quest (prototype, Odie's route corrected)", MACHINE_NOT_WORKING | MACHINE_IS_INCOMPLETE | MACHINE_NO_SOUND | MACHINE_IMPERFECT_GRAPHICS )

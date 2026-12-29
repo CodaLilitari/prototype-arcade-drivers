@@ -9,6 +9,7 @@ Emulation for arcade prototypes that MAME doesn't run, or not without a missing 
 <p align="center">
   <img src="docs/screenshots/garfield-title.png" width="288" alt="Title screen of Garfield's Quest with Jon, Garfield and Odie">
   <img src="docs/screenshots/garfield-park.png" width="288" alt="Garfield, Jon and Odie on a leash in the park">
+  <img src="docs/screenshots/garfield-route.png" width="288" alt="Odie's footprints in the park">
 </p>
 
 | Game | State |
@@ -28,7 +29,7 @@ They are drivers for [MAME](https://www.mamedev.org/), but not part of it, and M
 3. Start `prototypes.exe` and pick the game.
 
 - **Peter Pack Rat** needs two coins. Press 5 twice. The arrows move, left Ctrl jumps and left Alt throws.
-- **Garfield's Quest** starts with Button 1 (normally left Ctrl). The arrows move Garfield. Button 2 (normally left Alt) makes him jump. Odie can run ahead along a preset route.
+- **Garfield's Quest** starts with Button 1 (normally left Ctrl). The arrows move Garfield. Button 2 (normally left Alt) makes him jump. Odie only runs while the arrows point roughly the way he wants to go. In the original program he misses his first turn and runs off the screen. A second set corrects this, see [Odie's route](#odies-route).
 
 Tab opens the input menu.
 
@@ -45,6 +46,18 @@ python make_garfield_set.py garfield_arcade_roms.zip roms/garfield.zip
 The [May 28 four-chip set](https://forums.arcade-museum.com/threads/ataris-garfield-arcade-game-roms.557678/page-7#post-5108771) has the same program as May 25 once interleaved. Its disk image is identical to the May 25 one. Keep those archives separate. The converter needs the original WAVE and PARK graphics, which the May set does not supply together.
 
 The converter enables graphics reads, fills in the missing address for the picture of Odie's leash and replaces two unsupported divisions with a quotient routine. It builds a raw disk and substitutes 64 PARK0 stamps for scrambled title figures. It also draws a simple font for the text, because the original one isn't in the archive. The driver takes the leash and the footprints from the LEASH graphics. Where the hardware had them is inferred from the program and artwork.
+
+### Odie's route
+
+Odie has a route of 48 steps through the park, up to the picnic table. The program has a wrong sign in it. At the third step he runs down, but his next point lies above him, so he misses it and leaves the screen. The footprints on the way up are off for the same reason.
+
+With `--fix-route`, the converter corrects both and makes a second set. It can be in the same folder as the first one.
+
+```sh
+python make_garfield_set.py --fix-route garfield_arcade_roms.zip roms/garfieldr.zip
+```
+
+In one of the [screenshots of another version](https://forums.arcade-museum.com/threads/ataris-garfield-arcade-game-roms.557678/page-9#post-5165126), the marks of the first six steps are on the ground, so Odie took this turn there.
 
 ## Build it yourself
 
@@ -73,6 +86,6 @@ If you know one of these boards, please open an issue.
 - Dutchman2000 found, rebuilt and released both Atari games
 - Aesthetic-Engine wrote the driver for Garfield's Quest that this one is based on, and Aaron Giles the one for Atari System 2 behind it
 - Andrei Kiralv, with Red (Claude, by Anthropic), who worked out the Peter Pack Rat board and wrote its driver, the colors, the text and the leash in Garfield's Quest, the changes for the other games and the tools
-- Coda (Codex) checked the controls, corrected the coordinate calculations and found the footprints
+- Coda (Codex) checked the controls, corrected the coordinate calculations and found the footprints and the error in Odie's route
 
 The code is under the [BSD 3-Clause license](LICENSE), like most of MAME, so it can go there. MAME as a whole is under the GPL, version 2 or later, and so is the program in the releases. The games belong to their owners.

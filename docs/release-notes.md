@@ -5,6 +5,7 @@ A program for Windows with the drivers for **Peter Pack Rat** (May 11 and June 1
 - **Odie is on his leash.** It was missing because the address of its picture is empty in the released program. The converter fills it in.
 - **The colors are right.** The park is green, and Jon, Garfield and Odie are shaded instead of black or blue.
 - **The text can be read,** in a simple stand-in font: instructions, credits and high scores.
+- **Odie can walk his whole route.** The original program has a wrong sign, so he misses his first turn and runs off the screen. The converter can make a second set that corrects this: `python make_garfield_set.py --fix-route garfield_arcade_roms.zip roms/garfieldr.zip`
 
 **Convert the original `garfield_arcade_roms.zip` again for this version.** Move your old `garfield.zip` away first, then run `python make_garfield_set.py garfield_arcade_roms.zip roms/garfield.zip` in the unpacked folder.
 

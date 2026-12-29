@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Makes the garfield.zip that the driver in this repository loads.
 
-Usage: make_garfield_set.py garfield_arcade_roms.zip [garfield.zip]
+Usage: make_garfield_set.py [--fix-route] garfield_arcade_roms.zip [garfield.zip]
 
 The input is Dutchman2000's release (https://archive.org/details/AtariGarfieldArcade).
 The program in it stops before it loads any graphics and crashes when the player
 moves. This script applies the changes that make it run, and puts the graphics on a
 disk image where the program looks for them. The release has no font for the text, so
 the script draws a simple one. Nothing of the game is in this file.
+
+With --fix-route, Odie takes the turns on his route through the park. The program has
+the wrong sign there: his third point lies further up, but he runs down. He misses it
+and leaves the screen. This changes how the game plays, so it makes a set of its own,
+garfieldr.zip.
 """
 import sys
 from pathlib import Path
@@ -34,6 +39,14 @@ PATCHES = [
     # Skip the first end mark in each list to enable experimental disk reads.
     (0xFCB8, "c2fccefce2fcf6fc", "c4fcd0fce4fcf8fc"),
 ]
+# Odie's route is a list of 48 directions at FBCE. The table at C068 has four numbers for
+# each: across and down for his next point, and across and down for the footprints. Down
+# is positive there, but his height counts upwards. The routine that moves him takes that
+# into account (NEG at A968), the two that place the point and the footprints don't.
+# Found by Coda, who also tested all 48 steps.
+ROUTE_FIX = [
+    (0xA902, "3760", "37e0"),  # next point: ADD R0,@#08C8 -> SUB
+] + [(0xC06B + 4 * direction, "ff", "01") for direction in (1, 2, 3, 4, 14, 15, 16)]  # footprints on the way up
 DISK = [("wave%d.bin" % i, 0x60000 + i * 0x8000) for i in range(4)] + [("park%d.bin" % i, 0x80000 + i * 0x8000) for i in range(4)]
 
 
@@ -109,16 +122,20 @@ def read_banks(source):
 
 
 def main():
-    if len(sys.argv) not in (2, 3):
+    args = [arg for arg in sys.argv[1:] if arg != "--fix-route"]
+    fix_route = len(args) < len(sys.argv) - 1
+    if len(args) not in (1, 2) or args[0].startswith("-"):
         sys.exit(__doc__)
-    target = Path(sys.argv[2] if len(sys.argv) == 3 else "garfield.zip")
+    target = Path(args[1] if len(args) == 2 else "garfieldr.zip" if fix_route else "garfield.zip")
+    if fix_route and target.name != "garfieldr.zip":
+        sys.exit("The set with the corrected route has to be called garfieldr.zip.")
     if target.exists():
         sys.exit(f"{target} already exists. Keep your original files and choose an unused output path.")
-    with zipfile.ZipFile(sys.argv[1]) as source:
+    with zipfile.ZipFile(args[0]) as source:
         files = read_banks(source)
 
     program = bytearray(files["gmain1.bin"] + files["gmain2.bin"])
-    for address, old, new in PATCHES:
+    for address, old, new in PATCHES + (ROUTE_FIX if fix_route else []):
         start, old, new = address - 0x8000, bytes.fromhex(old), bytes.fromhex(new)
         if program[start:start + len(old)] != old:
             sys.exit("This is a different version of the program (at %04X)." % address)

@@ -8,7 +8,7 @@ import pathlib
 import shutil
 import sys
 
-DRIVERS = {"atari/packrat_t11.cpp": ["peterpakt", "peterpakta"], "atari/garfield.cpp": ["garfield"]}
+DRIVERS = {"atari/packrat_t11.cpp": ["peterpakt", "peterpakta"], "atari/garfield.cpp": ["garfield", "garfieldr"]}
 
 
 def main():
@@ -22,8 +22,12 @@ def main():
     text = listing.read_text(encoding="utf-8")
     for driver, games in DRIVERS.items():
         shutil.copyfile(here / driver, there / driver)
-        if "@source:" + driver not in text:
-            text = text.rstrip("\n") + "\n\n@source:" + driver + "\n" + "\n".join(games) + "\n"
+        heading = "@source:" + driver + "\n"
+        if heading not in text:
+            text = text.rstrip("\n") + "\n\n" + heading
+        for game in reversed(games):
+            if "\n" + game + "\n" not in text:
+                text = text.replace(heading, heading + game + "\n")
         print(driver)
     listing.write_text(text, encoding="utf-8", newline="\n")
 

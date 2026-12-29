@@ -40,6 +40,7 @@ jobs:
         run: |
           ./prototypes.exe -validate peterpakt
           ./prototypes.exe -validate garfield
+          ./prototypes.exe -validate garfieldr
           ./prototypes.exe -listfull
       - name: Pack
         run: |
