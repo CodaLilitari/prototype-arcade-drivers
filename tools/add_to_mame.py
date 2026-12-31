@@ -10,10 +10,11 @@ import shutil
 import sys
 
 DRIVERS = {"atari/packrat_t11.cpp": ["peterpakt", "peterpakta"], "atari/garfield.cpp": ["garfield", "garfieldr"],
-           "atari/spacelords.cpp": ["spacelords"], "atari/elimination.cpp": ["elimination", "eliminationq"]}
+           "atari/spacelords.cpp": ["spacelords"], "atari/elimination.cpp": ["elimination", "eliminationq"],
+           "atari/bsgalac.cpp": ["bsgalac"]}
 OTHERS = ["atari/elimination.ipp", "layout/elimination.lay"]
-# This set of MAME has the BIOS for Elimination
-BIOS = ["atarisy1"]
+# Sets of MAME with parts for these games: the BIOS for Elimination, and most ROMs for Battlestar Galactica
+PARENTS = ["atarisy1", "firefox"]
 
 
 def main():
@@ -37,7 +38,7 @@ def main():
     for name in OTHERS:
         shutil.copyfile(here / name, there / name)
     # all games of these files, and single games of other files with a plus sign
-    lines = list(DRIVERS) + ["+" + game for game in BIOS]
+    lines = list(DRIVERS) + ["+" + game for game in PARENTS]
     (there / "prototypes.flt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     listing.write_text(text, encoding="utf-8", newline="\n")
 

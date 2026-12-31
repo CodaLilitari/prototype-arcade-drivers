@@ -1,12 +1,13 @@
 # Handoff
 
-State on December 31, 2026, release v0.4.0.
+State on December 31, 2026, release v0.5.0.
 
 ## What is here
 
 | Driver | File | State |
 |---|---|---|
 | Elimination | `elimination.cpp`, `elimination.ipp`, `layout/elimination.lay` | Playable with new questions. Uses the class of MAME's `atarisy1.cpp` |
+| Battlestar Galactica | `bsgalac.cpp`, `tools/makedisc.cpp`, `tools/upscale_sound.py` | Runs from the trailer to the landing, see [battlestar-galactica.md](battlestar-galactica.md) |
 | Space Lords | `spacelords.cpp` | Playable. Shortened copy of MAME's `gauntlet.cpp` |
 | Peter Pack Rat (T-11) | `packrat_t11.cpp` | Playable, see [packrat-t11.md](packrat-t11.md) |
 | Garfield's Quest | `garfield.cpp` | Runs, no sound program. The set is made with `tools/make_garfield_set.py` |
@@ -27,6 +28,6 @@ For a release, write `docs/release-notes.md` and start the workflow "Windows pro
 - Elimination: the four sound commands ($30, $33, $42 and $55) do nothing. The original sound program is lost.
 - Garfield's Quest: timing, footprint color and drawing order are guesses, and there is no sound.
 - Peter Pack Rat: the clocks and the speed of the music are guesses.
-- Battlestar Galactica, Atari's conversion kit for Fire Fox, runs in a test with a video of its laserdisc, see [battlestar-galactica.md](battlestar-galactica.md). Still to do: a set for the program, and a tool that makes a disc file from the video.
+- Battlestar Galactica, Atari's conversion kit for Fire Fox, is in v0.5.0. `makedisc` was tested on Linux with the whole video. Its options `--upscale` and `--sound` and `upscale_sound.py` were only tested with stand-ins for Real-ESRGAN and FlashSR.
 
 No game files, fonts or BIOS files belong in this repository.

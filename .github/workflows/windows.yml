@@ -35,6 +35,15 @@ jobs:
           OVERRIDE_AR: llvm-ar
           ARCHOPTS: -fuse-ld=lld
         run: make SUBTARGET=prototypes SOURCEFILTER=src/mame/prototypes.flt TOOLS=0 -j4
+      - name: Build makedisc
+        working-directory: mame-source
+        run: |
+          g++ -std=c++20 -O2 -Wall -DNDEBUG -DLSB_FIRST -DFLAC__NO_DLL -DUTF8PROC_STATIC -DUNICODE -D_UNICODE \
+            -Isrc/osd -Isrc/lib/util -I3rdparty -I3rdparty/flac/include -static -s -o makedisc.exe ../tools/makedisc.cpp \
+            -Lbuild/mingw-gcc/bin/x64/Release -lutils -lexpat -l7z -locore_windows -lzlib -lzstd -lflac -lutf8proc \
+            -luser32 -lwinmm -ladvapi32 -lshlwapi -lwsock32 -lole32 -luuid
+          ./makedisc.exe > makedisc-help.txt || true
+          grep "laserdisc of Battlestar Galactica" makedisc-help.txt
       - name: Check
         working-directory: mame-source
         run: |
@@ -44,13 +53,14 @@ jobs:
           ./prototypes.exe -validate spacelords
           ./prototypes.exe -validate elimination
           ./prototypes.exe -validate eliminationq
+          ./prototypes.exe -validate bsgalac
           ./prototypes.exe -listfull
       - name: Pack
         run: |
           mkdir -p out/prototypes/roms out/prototypes/licenses
-          cp mame-source/prototypes.exe out/prototypes/
+          cp mame-source/prototypes.exe mame-source/makedisc.exe out/prototypes/
           cp -r mame-source/plugins out/prototypes/
-          cp README.md NOTICE LICENSE tools/make_garfield_set.py tools/make_questions.py tools/elimination-questions.txt out/prototypes/
+          cp README.md NOTICE LICENSE tools/make_garfield_set.py tools/make_questions.py tools/elimination-questions.txt tools/upscale_sound.py out/prototypes/
           cp mame-source/COPYING mame-source/docs/legal/* out/prototypes/licenses/
           printf 'Put the zip files of the games here. They are not included.\r\n' > "out/prototypes/roms/put the games here.txt"
           printf 'Built from %s of https://github.com/mamedev/mame and commit %s of https://github.com/%s\r\n' "$MAME_TAG" "$GITHUB_SHA" "$GITHUB_REPOSITORY" > out/prototypes/SOURCE.txt

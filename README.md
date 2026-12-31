@@ -22,8 +22,15 @@ Emulation for arcade prototypes that MAME doesn't run, or not without a missing 
   <img src="docs/screenshots/garfield-route.png" width="288" alt="Odie's footprints in the park">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/bsgalac-battle.png" width="288" alt="Battlestar Galactica: a Cylon Raider in the space battle">
+  <img src="docs/screenshots/bsgalac-planet.png" width="288" alt="Battlestar Galactica: the flight over the planet">
+  <img src="docs/screenshots/bsgalac-landing.png" width="288" alt="Battlestar Galactica: the landing on the rolling Galactica">
+</p>
+
 | Game | State |
 |---|---|
+| **Battlestar Galactica**, July 24, 1984 (Atari) | Runs from the trailer to the landing, with sound. An unreleased conversion of the laserdisc game Fire Fox. The game itself was never finished. The laserdisc has to be made from a video once |
 | **Elimination**, 1985 (Atari Games) | Playable, for one or two players, with new questions. An unreleased quiz game, first called Quink. Its questions and its sound program are missing |
 | **Space Lords**, 1985 (Atari Games) | Playable, for one to four players. An unreleased game by Ed Logg in the style of Warlords. The sound and the original lettering are those of Gauntlet, which are optional |
 | **Peter Pack Rat**, May 11 and June 1, 1984 (Atari) | Playable, with sound. The first version of the game, for a board that was never released |
@@ -36,18 +43,67 @@ They are drivers for [MAME](https://www.mamedev.org/), but not part of it, and M
 
 1. Get `prototypes-windows.zip` from the [releases](../../releases) and unpack it.
 2. Put the game files into its `roms` folder, without unpacking them:
+   - Battlestar Galactica: `bsgalac.zip` from [Dutchman2000's thread](https://forums.arcade-museum.com/threads/atari-battlestar-galactica-1984-fire-fox-conversion-kit-%E2%80%93-proper-roms-built-from-the-original-source.569251/), and `firefox.zip` from MAME, which has the other ROMs. You don't need the laserdisc of Fire Fox. The laserdisc of Battlestar Galactica has to be made once, see [below](#battlestar-galactica).
    - Elimination: `quink_roms.zip` from [Dutchman2000's thread](https://forums.arcade-museum.com/threads/unknown-atari-arcade-game-quink.558565/). Rename it to `elimination.zip`. It also needs `atarisy1.zip`, which is the BIOS of the System 1 board in MAME.
    - Space Lords: `spacelords (Prototype).zip` from [Dutchman2000's thread](https://forums.arcade-museum.com/threads/atari-games-space-lord-game-from-1985.558799/). Rename it to `spacelords.zip`.
    - Peter Pack Rat: `peterpakt.zip` (June) or `peterpakta.zip` (May) from [Dutchman2000's thread](https://forums.arcade-museum.com/threads/more-atari-games-peter-packrat-prototype-roms.559970/page-3).
    - Garfield's Quest: `garfield_arcade_roms.zip` from the [Internet Archive](https://archive.org/details/AtariGarfieldArcade). It has to be converted once, see below.
 3. Start `prototypes.exe` and pick the game.
 
+- **Battlestar Galactica** needs two coins (press 5 twice) and starts with button 1 (normally left Ctrl), which is also the trigger. The yoke works like in a plane: pull it with the down arrow to go up. A gamepad or a joystick is better than the keys.
 - **Elimination** can be played with the mouse. Click on "INSERT COIN" and "1 PLAYER" below the picture, and then on the boxes. Pick the version with new questions from the list. The other one is the original, which stops after the choice of the topic.
 - **Space Lords** starts with left Alt, which is also the shield. The left and right arrows move the deflector around your ship, and left Ctrl uses the power of the round. Before the first round, it also changes the kind of round: capture, stun, laser or mixed. For more players or a mouse, set the controls in the input menu.
 - **Peter Pack Rat** needs two coins. Press 5 twice. The arrows move, left Ctrl jumps and left Alt throws.
 - **Garfield's Quest** starts with Button 1 (normally left Ctrl). The arrows move Garfield. Button 2 (normally left Alt) makes him jump. Odie only runs while the arrows point roughly the way he wants to go. In the original program he misses his first turn and runs off the screen. A second set corrects this, see [Odie's route](#odies-route).
 
 Tab opens the input menu.
+
+## Battlestar Galactica
+
+The video of the game comes from a laserdisc. It isn't dumped, but its former owner has put [a video of the whole disc](https://www.youtube.com/watch?v=hoUwU6dqSsQ) on YouTube. `makedisc.exe` turns a copy of this video into the disc file for the emulator:
+
+1. Put `ffmpeg.exe` into the folder of `makedisc.exe`, or install [ffmpeg](https://ffmpeg.org/download.html).
+2. Drop the video on `makedisc.exe`.
+
+It finds the first picture by itself, gives every picture its number, moves the sound into place and writes `roms/bsgalac/bsgalac.chd`, which has 2.5 GB. That takes a few minutes.
+
+To play, insert two coins (press 5 twice) and press button 1. When it says "SHOOT A BOX", move the crosshair and press button 1 again. You can't see the boxes, because they were on the disc of Fire Fox:
+
+| Place of the crosshair | Mission | Waves |
+|---|---|---|
+| Left, a little above the "??" | 3,000 miles | 1 |
+| Middle, at the same height | 6,000 miles | 2 |
+| Right, a little above the "??" | 9,000 miles | 3 |
+| Middle, at the lower edge | PRO | 4 |
+
+- When it says "TAKE OFF", pull the yoke, or the ship crashes. Pull it a little at the end of a wave, too.
+- The landing on the Galactica is in the third wave, so it needs 9,000 miles or PRO.
+- You can shoot, but nothing can be hit. The explosions are part of the video. So there is no bonus fuel either, and the fuel runs out in the second wave.
+- To see everything, open the menu with Tab and set "Fuel" to "Doesn't run out" under "Machine Configuration". That isn't part of the original game.
+- The second wave and a few other scenes still use the picture numbers of the disc of Fire Fox. They show something that doesn't belong there, or a black screen. That's how Atari left it.
+
+The program still calls itself Firefox, and its self-test shows errors for the new chips.
+
+### Better pictures and sound
+
+The video has gone through the compression of YouTube. Two programs with neural networks can improve it, if you have a good graphics card. They invent details, so this isn't a restoration.
+
+**Pictures:** get the program for Windows of [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0) (`realesrgan-ncnn-vulkan-20220424-windows.zip`) and unpack it into a folder `realesrgan-ncnn-vulkan` next to `makedisc.exe`. Then run this in the folder of `makedisc.exe`:
+
+```bat
+makedisc.exe --upscale "the video.mp4"
+```
+
+The pictures get twice the size, without the blocks and the rough edges. It uses the model `realesr-animevideov3`, which stays close to the original and doesn't flicker. The disc file gets about three times as big.
+
+**Sound:** [FlashSR](https://github.com/jakeoneijk/FlashSR_Inference) can add the highs that are missing in the music. It needs Python with torch, and its [weights](https://huggingface.co/datasets/jakeoneijk/FlashSR_weights). The music of the flight over the planet is cut into pieces of a third of a second on the disc, so `upscale_sound.py` puts them in order first, and back afterwards.
+
+```bat
+python upscale_sound.py "the video.mp4" sound.wav --flashsr FlashSR_Inference --weights FlashSR_weights
+makedisc.exe --upscale --sound sound.wav "the video.mp4"
+```
+
+Both are independent of each other.
 
 ## Elimination
 
@@ -131,6 +187,7 @@ For Chimera Beast, use `git apply ../patches/chimerab-without-mcu.patch` and add
 
 There are no schematics for the boards of Peter Pack Rat and Garfield's Quest. What was read from the programs, what was compared and what is a guess is in [docs/packrat-t11.md](docs/packrat-t11.md) and at the top of each driver.
 
+- **Battlestar Galactica:** MAME emulates the board of Fire Fox and its disc player, and the game runs on them without any change. Every cut in the video fits the picture numbers in the program. What the real disc has after the last scene, and whether the two are of the same date, isn't known.
 - **Elimination:** MAME emulates the board. How the buttons are connected was read from the program. Which button belongs to which box is certain, because the program marks the box. The two lookup PROMs for the graphics follow from the order in which the program numbers its tiles, and every picture is complete with them. There was no picture of the running game to compare with.
 - **Space Lords:** the board is that of Gauntlet, which MAME emulates from the schematics. With the original lettering, the high score table is the same dot for dot as in a [screenshot by Dutchman2000](https://forums.arcade-museum.com/threads/atari-games-space-lord-game-from-1985.558799/). How the four dials are read was worked out from the program, and its own test shows them correctly. Which way they turned is a guess.
 - **Peter Pack Rat:** the picture was compared with a screenshot by Dutchman2000 from his own emulation. 150 of 150 random points have the same color. The clocks and the speed of the music are guesses.
