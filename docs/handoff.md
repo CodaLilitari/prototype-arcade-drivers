@@ -28,6 +28,7 @@ For a release, write `docs/release-notes.md` and start the workflow "Windows pro
 - Elimination: the four sound commands ($30, $33, $42 and $55) do nothing. The original sound program is lost.
 - Garfield's Quest: timing, footprint color and drawing order are guesses, and there is no sound.
 - Peter Pack Rat: the clocks and the speed of the music are guesses.
-- Battlestar Galactica, Atari's conversion kit for Fire Fox, is in v0.5.0. `makedisc` was tested on Linux with the whole video. Its options `--upscale` and `--sound` and `upscale_sound.py` were only tested with stand-ins for Real-ESRGAN and FlashSR.
+- Battlestar Galactica, Atari's conversion kit for Fire Fox, is in v0.5.0 and finished. `makedisc` was tested with the whole video on Linux and Windows. On Windows, `upscale_sound.py` took 4 minutes and `makedisc --upscale --sound` 74 minutes with an RTX 5070 Ti, and a scripted game with that disc ran at three times normal speed. Not tested on Windows: a complete game by hand, up to the landing.
+- The only public video of the disc is the one on YouTube. Scott Stilphen (ScottithGames) may still have the raw capture. If it turns up, run `makedisc` on it. It finds the first picture by itself.
 
 No game files, fonts or BIOS files belong in this repository.

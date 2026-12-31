@@ -94,6 +94,8 @@ The video has gone through the compression of YouTube. Two programs with neural 
 makedisc.exe --upscale "the video.mp4"
 ```
 
+This takes a while: 74 minutes with an RTX 5070 Ti.
+
 The pictures get twice the size, without the blocks and the rough edges. It uses the model `realesr-animevideov3`, which stays close to the original and doesn't flicker. The disc file gets about three times as big.
 
 **Sound:** [FlashSR](https://github.com/jakeoneijk/FlashSR_Inference) can add the highs that are missing in the music. It needs Python with torch, and its [weights](https://huggingface.co/datasets/jakeoneijk/FlashSR_weights). The music of the flight over the planet is cut into pieces of a third of a second on the disc, so `upscale_sound.py` puts them in order first, and back afterwards.
