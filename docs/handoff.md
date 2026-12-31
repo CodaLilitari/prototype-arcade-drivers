@@ -1,6 +1,6 @@
 # Handoff
 
-State on December 29, 2026, release v0.4.0.
+State on December 31, 2026, release v0.4.0.
 
 ## What is here
 
@@ -27,6 +27,6 @@ For a release, write `docs/release-notes.md` and start the workflow "Windows pro
 - Elimination: the four sound commands ($30, $33, $42 and $55) do nothing. The original sound program is lost.
 - Garfield's Quest: timing, footprint color and drawing order are guesses, and there is no sound.
 - Peter Pack Rat: the clocks and the speed of the music are guesses.
-- Battlestar Galactica, Atari's conversion kit for Fire Fox, could run on MAME's Fire Fox board without its laserdisc. It needs MAME's `firefox` set for a test.
+- Battlestar Galactica, Atari's conversion kit for Fire Fox, runs in a test with a video of its laserdisc, see [battlestar-galactica.md](battlestar-galactica.md). Still to do: a set for the program, and a tool that makes a disc file from the video.
 
 No game files, fonts or BIOS files belong in this repository.
