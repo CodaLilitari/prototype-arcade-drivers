@@ -78,7 +78,7 @@ To play, insert two coins (press 5 twice) and press button 1. When it says "SHOO
 
 - When it says "TAKE OFF", pull the yoke, or the ship crashes. Pull it a little at the end of a wave, too.
 - The landing on the Galactica is in the third wave, so it needs 9,000 miles or PRO.
-- You can shoot, but nothing can be hit. The explosions are part of the video. So there is no bonus fuel either, and the fuel runs out in the second wave.
+- The explosions are part of the video. On the 3,000-mile mission, the fuel gauge fills to 99 during the space battle even if you never fire. With the original fuel setting, the other three missions ran dry in the second wave in tests.
 - To see everything, open the menu with Tab and set "Fuel" to "Doesn't run out" under "Machine Configuration". That isn't part of the original game.
 - The second wave and a few other scenes still use the picture numbers of the disc of Fire Fox. They show something that doesn't belong there, or a black screen. That's how Atari left it.
 

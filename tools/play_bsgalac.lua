@@ -1,12 +1,13 @@
 -- Plays Battlestar Galactica for a test. Start it with -autoboot_script tools/play_bsgalac.lua -autoboot_delay 0
 -- Settings are environment variables: MISSION=195,66 (yoke position of the box: 85,66 3,000 miles, 140,66 6,000,
--- 195,66 9,000, 140,30 PRO), START=200 (first frame with a coin, 0 for the attract mode), FUEL=1 (doesn't run out),
+-- 195,66 9,000, 140,30 PRO), START=200 (first frame with a coin, 0 for the attract mode), FUEL=0 (original) or 1 (doesn't run out),
 -- LOG=1 (prints scenes), OUT=folder with A, B and ST (first and last frame, step) or SHOTS=1,2,3 for pictures,
 -- BTN=button,first frame,last frame
 local f=0; local mc=manager.machine; local m=mc.devices[":maincpu"].spaces["program"]; local F={}; for _,p in pairs(mc.ioport.ports) do for k,fl in pairs(p.fields) do F[(k:gsub("%s"," "))]=fl end end
 local B,C,X,Y=F["P1 Button 1"],F["Coin 1"],F["AD Stick X"],F["AD Stick Y"]; local out=os.getenv("OUT"); local scr=mc.screens[":screen"]
 local mx,my=(os.getenv("MISSION") or "140,30"):match("(%d+),(%d+)"); mx,my=tonumber(mx),tonumber(my)
-if os.getenv("FUEL") then F["Fuel"].user_value=1 end
+local fuel=os.getenv("FUEL")
+if fuel=="0" or fuel=="1" then F["Fuel"].user_value=tonumber(fuel) end
 local a,b,st=tonumber(os.getenv("A") or "0"),tonumber(os.getenv("B") or "0"),tonumber(os.getenv("ST") or "60"); local last=""; local start=tonumber(os.getenv("START") or "200")
 local shots={}; for w in (os.getenv("SHOTS") or ""):gmatch("%d+") do shots[tonumber(w)]=true end
 sub=emu.add_machine_frame_notifier(function() f=f+1; local g=f-start

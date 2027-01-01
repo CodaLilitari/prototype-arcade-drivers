@@ -5,9 +5,10 @@
 
     Atari "Battlestar Galactica" (1984), for the Fire Fox board
 
-    An unreleased conversion kit for Fire Fox. The ROMs are the ones that
-    Dutchman2000 released on November 27, 2026. He built them from Atari's
-    own files. They match the build of July 24, 1984.
+    An unreleased conversion kit for Fire Fox. Dutchman2000 reproduced
+    Atari's July 24, 1984 development build, then assembled the same source
+    with Atari's "ROM game" setting for a cabinet. This driver uses the
+    cabinet set he released on November 27, 2026.
 
     The board is the one of Fire Fox, without any change. Its emulation is a
     copy of MAME's firefox.cpp by smf, Aaron Giles, Chris Hardy and Scott
@@ -20,7 +21,7 @@
         60 -  2,610   trailer for the attract mode
      2,611 -  8,250   space battle, 4 versions in pieces of 30 pictures
      8,251 - 13,050   landing, 8 versions in pieces of 10 pictures
-    13,051 - 13,620   "docking complete", launch, descent. Not used
+    13,051 - 13,620   "docking complete", launch, descent. See below
     13,621 - 20,820   flight over the planet, 8 versions in pieces of 10
     20,851 - 20,852   signatures of the team
 
@@ -31,8 +32,11 @@
 
     - It still says "FIREFOX", and the self test shows errors for the four
       new ROMs.
-    - Nothing can be hit, so there is never any bonus fuel. In tests, the
-      fuel ran out in the second wave.
+    - Fuel rises to 99 during the battle on the 3,000-mile mission even
+      without firing. The other missions ran out in wave two in tests.
+    - No scene starts in the docking sequence. At the two landing cuts,
+      the program briefly asks for pictures in this sequence. The words
+      "DOCKING COMPLETE" can flash on screen in this driver.
     - The choice of the mission, the first flight, the end of a wave and the
       whole second and fourth wave still ask for pictures of the disc of Fire
       Fox, up to number 44,071. They show scenes that don't belong there, or
